@@ -20,6 +20,8 @@ GNU Affero General Public License for more details.
 You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
+using iText.Commons.Actions;
+using iText.Html2pdf.Actions.Events;
 using iText.Html2pdf.Attach;
 using iText.Layout;
 using iText.Layout.Element;
@@ -41,6 +43,8 @@ namespace iText.Html2pdf.Attach.Impl.Tags {
         /// <param name="context">the context</param>
         public DisplayGridTagWorker(IElementNode element, ProcessorContext context)
             : base(element, context, new GridContainer()) {
+            EventManager.GetInstance().OnEvent(PdfHtmlFunctionalityEvent.CreateDisplayGridFunctionalityEvent(context.GetSequenceIdHandler
+                ().GetSequenceId()));
         }
 
         /// <summary><inheritDoc/></summary>

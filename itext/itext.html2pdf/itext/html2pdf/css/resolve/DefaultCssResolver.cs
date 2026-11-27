@@ -308,6 +308,7 @@ namespace iText.Html2pdf.Css.Resolve {
                         }
                     }
                     else {
+                        // TODO DEVSIX-10371 throw functionality event here
                         if (CssUtils.IsStyleSheetLink(element)) {
                             String styleSheetUri = element.GetAttribute(AttributeConstants.HREF);
                             try {

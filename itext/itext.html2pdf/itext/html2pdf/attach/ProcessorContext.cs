@@ -116,6 +116,8 @@ namespace iText.Html2pdf.Attach {
         /// <summary>enables continuous container for all elements.</summary>
         private bool continuousContainerEnabled;
 
+        private SequenceIdHandler sequenceIdHandler = new SequenceIdHandler();
+
         /// <summary>
         /// Instantiates a new
         /// <see cref="ProcessorContext"/>
@@ -171,6 +173,24 @@ namespace iText.Html2pdf.Attach {
             foreach (Type clazz in converterProperties.GetDependenciesClasses()) {
                 diContainer.Register(clazz, converterProperties.GetDependencySupplier(clazz)());
             }
+        }
+
+        /// <summary>
+        /// Gets the instance of
+        /// <see cref="iText.Html2pdf.Attach.Impl.SequenceIdHandler"/>.
+        /// </summary>
+        /// <remarks>
+        /// Gets the instance of
+        /// <see cref="iText.Html2pdf.Attach.Impl.SequenceIdHandler"/>.
+        /// <para />
+        /// Only for internal usage.
+        /// </remarks>
+        /// <returns>
+        /// the instance of
+        /// <see cref="iText.Html2pdf.Attach.Impl.SequenceIdHandler"/>
+        /// </returns>
+        public virtual SequenceIdHandler GetSequenceIdHandler() {
+            return sequenceIdHandler;
         }
 
         /// <summary>Gets maximum number of layouts.</summary>
@@ -342,6 +362,7 @@ namespace iText.Html2pdf.Attach {
             this.tempFonts = null;
             this.outlineHandler.Reset();
             this.processingInlineSvg = false;
+            this.sequenceIdHandler = new SequenceIdHandler();
         }
 
         /// <summary>Resets the context, and assigns a new PDF document.</summary>

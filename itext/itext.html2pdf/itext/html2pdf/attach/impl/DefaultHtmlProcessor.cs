@@ -130,6 +130,7 @@ namespace iText.Html2pdf.Attach.Impl {
             EventManager.GetInstance().OnEvent(PdfHtmlProductEvent.CreateConvertHtmlEvent(sequenceId, context.GetMetaInfoContainer
                 ().GetMetaInfo()));
             context.Reset();
+            context.GetSequenceIdHandler().SetSequenceId(sequenceId);
             InitContext(root);
             IElementNode html = FindHtmlNode(root);
             IElementNode body = FindBodyNode(root);
@@ -162,6 +163,7 @@ namespace iText.Html2pdf.Attach.Impl {
             EventManager.GetInstance().OnEvent(PdfHtmlProductEvent.CreateConvertHtmlEvent(pdfDocument.GetDocumentIdWrapper
                 (), context.GetMetaInfoContainer().GetMetaInfo()));
             context.Reset(pdfDocument);
+            context.GetSequenceIdHandler().SetSequenceId(pdfDocument.GetDocumentIdWrapper());
             if (!context.HasFonts()) {
                 throw new Html2PdfException(Html2PdfException.FONT_PROVIDER_CONTAINS_ZERO_FONTS);
             }

@@ -23,7 +23,9 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 using System;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
+using iText.Commons.Actions;
 using iText.Commons.Internal.Runtime;
+using iText.Html2pdf.Actions.Events;
 using iText.Html2pdf.Attach;
 using iText.Html2pdf.Attach.Util;
 using iText.Html2pdf.Css;
@@ -62,6 +64,8 @@ namespace iText.Html2pdf.Attach.Impl.Tags {
             inlineHelper = new WaitingInlineElementsHelper(styles == null ? null : styles.Get(CssConstants.WHITE_SPACE
                 ), styles == null ? null : styles.Get(CssConstants.TEXT_TRANSFORM));
             AccessiblePropHelper.TrySetLangAttribute(flexContainer, element);
+            EventManager.GetInstance().OnEvent(PdfHtmlFunctionalityEvent.CreateDisplayFlexFunctionalityEvent(context.GetSequenceIdHandler
+                ().GetSequenceId()));
         }
 
         public virtual void ProcessEnd(IElementNode element, ProcessorContext context) {
