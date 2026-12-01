@@ -767,7 +767,9 @@ namespace iText.Html2pdf {
             if ((isWtpdfDocument || isPdfUADocument) && properties.GetOutlineHandler() == null) {
                 properties.SetOutlineHandler(OutlineHandler.CreateStandardHandler());
             }
-            if (properties.GetPdfAConformance() != null && "A".Equals(properties.GetPdfAConformance().GetLevel())) {
+            // There is no document when converting to elements, the target document is responsible for tagging then.
+            if (document != null && properties.GetPdfAConformance() != null && "A".Equals(properties.GetPdfAConformance
+                ().GetLevel())) {
                 document.SetTagged();
             }
             return properties;

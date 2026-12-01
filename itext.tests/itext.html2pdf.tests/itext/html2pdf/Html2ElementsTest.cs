@@ -56,6 +56,14 @@ namespace iText.Html2pdf {
         }
 
         [NUnit.Framework.Test]
+        public virtual void HtmlToElementsWithPdfALevelAConformanceTest() {
+            ConverterProperties converterProperties = new ConverterProperties();
+            converterProperties.SetPdfAConformance(PdfAConformance.PDF_A_2A);
+            IList<IElement> lst = HtmlConverter.ConvertToElements("<p>Hello world!</p>", converterProperties);
+            NUnit.Framework.Assert.AreEqual(1, lst.Count);
+        }
+
+        [NUnit.Framework.Test]
         public virtual void HtmlToElementsTest01() {
             String html = "<p>Hello world!</p>";
             IList<IElement> lst = HtmlConverter.ConvertToElements(html);
