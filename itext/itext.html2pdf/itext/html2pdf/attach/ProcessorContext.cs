@@ -99,11 +99,12 @@ namespace iText.Html2pdf.Attach {
         private PdfDocument pdfDocument;
 
         /// <summary>
-        /// PDF/A conformance from
+        /// PDF conformance from
         /// <see cref="iText.Html2pdf.ConverterProperties"/>
-        /// instance.
+        /// instance, used when there is no
+        /// <see cref="iText.Kernel.Pdf.PdfDocument"/>.
         /// </summary>
-        private readonly PdfConformance pdfAConformanceFromProperties;
+        private readonly PdfConformance pdfConformanceFromProperties;
 
         /// <summary>The Processor meta info</summary>
         private IMetaInfo metaInfo;
@@ -167,7 +168,7 @@ namespace iText.Html2pdf.Attach {
             formFieldNameResolver = new FormFieldNameResolver();
             radioCheckResolver = new RadioCheckResolver();
             immediateFlush = converterProperties.IsImmediateFlush();
-            pdfAConformanceFromProperties = new PdfConformance(converterProperties.GetPdfAConformance());
+            pdfConformanceFromProperties = converterProperties.GetPdfConformance();
             processingInlineSvg = false;
             continuousContainerEnabled = converterProperties.IsContinuousContainerEnabled();
             foreach (Type clazz in converterProperties.GetDependenciesClasses()) {
@@ -224,7 +225,7 @@ namespace iText.Html2pdf.Attach {
         /// <see cref="iText.Kernel.Pdf.PdfConformance"/>
         /// </returns>
         public virtual PdfConformance GetConformance() {
-            return pdfDocument == null ? pdfAConformanceFromProperties : pdfDocument.GetConformance();
+            return pdfDocument == null ? pdfConformanceFromProperties : pdfDocument.GetConformance();
         }
 
         /// <summary>Gets the font provider.</summary>

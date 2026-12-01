@@ -22,6 +22,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
 using System.Collections.Generic;
+using System.Text;
 using Microsoft.Extensions.Logging;
 using iText.Commons;
 using iText.Commons.Datastructures;
@@ -47,6 +48,8 @@ namespace iText.Html2pdf.Attach.Util {
     public class LinkHelper {
         private static readonly ILogger LOGGER = ITextLogManager.GetLogger(typeof(iText.Html2pdf.Attach.Util.LinkHelper
             ));
+
+        private const String WHITESPACE_REGEX = "\\s+";
 
         /// <summary>
         /// Creates a new
@@ -83,7 +86,11 @@ namespace iText.Html2pdf.Attach.Util {
                         , element);
                     String altDescription = ((IAccessibleElement)container).GetAccessibilityProperties().GetAlternateDescription
                         ();
-                    if (altDescription != null) {
+                    // PDF/UA requires link annotations to have contents, fall back on the link text.
+                    if (altDescription == null && context.GetConformance().IsPdfUA()) {
+                        altDescription = GetTextContent(element);
+                    }
+                    if (altDescription != null && !String.IsNullOrEmpty(altDescription)) {
                         linkAnnotation.SetContents(altDescription);
                     }
                 }
@@ -97,6 +104,23 @@ namespace iText.Html2pdf.Attach.Util {
                         accessibilityProperties.SetNamespace(new PdfNamespace(StandardNamespaces.PDF_1_7));
                     }
                     accessibilityProperties.SetRole(role);
+                }
+            }
+        }
+
+        private static String GetTextContent(INode node) {
+            StringBuilder text = new StringBuilder();
+            AppendTextContent(node, text);
+            return iText.Commons.Utils.StringUtil.ReplaceAll(text.ToString(), WHITESPACE_REGEX, " ").Trim();
+        }
+
+        private static void AppendTextContent(INode node, StringBuilder text) {
+            foreach (INode child in node.ChildNodes()) {
+                if (child is ITextNode) {
+                    text.Append(((ITextNode)child).WholeText());
+                }
+                else {
+                    AppendTextContent(child, text);
                 }
             }
         }

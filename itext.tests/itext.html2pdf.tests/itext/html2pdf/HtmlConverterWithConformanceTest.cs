@@ -29,6 +29,7 @@ using iText.Html2pdf.Logs;
 using iText.IO.Source;
 using iText.Kernel.Exceptions;
 using iText.Kernel.Pdf;
+using iText.Kernel.Pdf.Annot;
 using iText.Kernel.Utils;
 using iText.Pdfua.Exceptions;
 using iText.Pdfua.Logs;
@@ -271,6 +272,42 @@ namespace iText.Html2pdf {
             );
             NUnit.Framework.Assert.AreEqual(Html2PdfLogMessageConstant.PDF_A_AND_PDF_UA_CONFORMANCE_CANNOT_BE_USED_TOGETHER
                 , e.Message);
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void LinkWithoutTitlePdfUA1Test() {
+            String html = "<html lang=\"en\"><body><a href=\"https://example.com\">Example\n   <b>link</b></a></body></html>";
+            ConverterProperties converterProperties = new ConverterProperties();
+            converterProperties.SetPdfUAConformance(PdfUAConformance.PDF_UA_1);
+            ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+            HtmlConverter.ConvertToPdf(html, new PdfWriter(outputStream), converterProperties);
+            using (PdfDocument document = new PdfDocument(new PdfReader(new MemoryStream(outputStream.ToArray())))) {
+                PdfAnnotation annotation = document.GetFirstPage().GetAnnotations()[0];
+                NUnit.Framework.Assert.AreEqual("Example link", annotation.GetContents().ToUnicodeString());
+            }
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void LinkWithTitlePdfUA1KeepsTitleAsContentsTest() {
+            String html = "<html lang=\"en\"><body><a href=\"https://example.com\" title=\"Title\">link</a></body></html>";
+            ConverterProperties converterProperties = new ConverterProperties();
+            converterProperties.SetPdfUAConformance(PdfUAConformance.PDF_UA_1);
+            ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+            HtmlConverter.ConvertToPdf(html, new PdfWriter(outputStream), converterProperties);
+            using (PdfDocument document = new PdfDocument(new PdfReader(new MemoryStream(outputStream.ToArray())))) {
+                PdfAnnotation annotation = document.GetFirstPage().GetAnnotations()[0];
+                NUnit.Framework.Assert.AreEqual("Title", annotation.GetContents().ToUnicodeString());
+            }
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void LinkWithoutTitleWithoutConformanceHasNoContentsTest() {
+            String html = "<a href=\"https://example.com\">link</a>";
+            ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+            HtmlConverter.ConvertToPdf(html, new PdfWriter(outputStream));
+            using (PdfDocument document = new PdfDocument(new PdfReader(new MemoryStream(outputStream.ToArray())))) {
+                NUnit.Framework.Assert.IsNull(document.GetFirstPage().GetAnnotations()[0].GetContents());
+            }
         }
 
         private void ConvertToUaAndCheckCompliance(PdfConformance conformance, String sourceHtml, String fileName, 
