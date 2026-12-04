@@ -184,6 +184,11 @@ namespace iText.Html2pdf.Css {
         }
 
         [NUnit.Framework.Test]
+        public virtual void SpanWordSpacingNormalResetsParentTest() {
+            ConvertToPdfAndCompare("spanWordSpacingNormalResetsParent", SOURCE_FOLDER, DESTINATION_FOLDER);
+        }
+
+        [NUnit.Framework.Test]
         public virtual void SpanLineBoxHeightMixedChildrenTest() {
             ConvertToPdfAndCompare("spanLineBoxHeightMixedChildren", SOURCE_FOLDER, DESTINATION_FOLDER);
         }

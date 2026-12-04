@@ -25,7 +25,6 @@ using iText.Html2pdf.Css.W3c;
 
 namespace iText.Html2pdf.Css.W3c.Css21.Text {
     public class WhiteSpace007Test : W3CCssTest {
-        // TODO DEVSIX-4600 ignores nowrap on inline elements
         protected internal override String GetHtmlFileName() {
             return "white-space-007.xht";
         }

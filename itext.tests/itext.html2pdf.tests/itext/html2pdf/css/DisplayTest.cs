@@ -118,6 +118,7 @@ namespace iText.Html2pdf.Css {
 
         [NUnit.Framework.Test]
         public virtual void DisplayTable10Test() {
+            // TODO: DEVSIX-1961 - Support vertical alignment css property for inline blocks and tables
             ConvertToPdfAndCompare("display_table10", SOURCE_FOLDER, DESTINATION_FOLDER);
         }
 

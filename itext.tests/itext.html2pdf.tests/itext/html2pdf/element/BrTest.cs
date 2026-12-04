@@ -82,7 +82,6 @@ namespace iText.Html2pdf.Element {
 
         [NUnit.Framework.Test]
         public virtual void BrSmallFontSizeTest() {
-            // TODO DEVSIX-6070 <br> tag create too much space with a small font size
             ConvertToPdfAndCompare("brSmallFontSize", sourceFolder, destinationFolder);
         }
 

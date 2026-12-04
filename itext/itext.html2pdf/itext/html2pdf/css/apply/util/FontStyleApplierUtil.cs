@@ -28,6 +28,7 @@ using iText.Commons;
 using iText.Commons.Internal.Runtime;
 using iText.Commons.Utils;
 using iText.Html2pdf.Attach;
+using iText.Html2pdf.Attach.Impl.Layout;
 using iText.Html2pdf.Css;
 using iText.Html2pdf.Logs;
 using iText.Kernel.Colors;
@@ -206,19 +207,33 @@ namespace iText.Html2pdf.Css.Apply.Util {
                 }
             }
             String letterSpacing = cssProps.Get(CssConstants.LETTER_SPACING);
-            if (letterSpacing != null && !CssConstants.NORMAL.Equals(letterSpacing)) {
-                UnitValue letterSpacingValue = CssDimensionParsingUtils.ParseLengthValueToPt(letterSpacing, em, rem);
-                //TODO DEVSIX-4723 Remove null check, should be already processed properly in case unset value
-                if (letterSpacingValue != null && letterSpacingValue.IsPointValue()) {
-                    element.SetProperty(Property.CHARACTER_SPACING, letterSpacingValue.GetValue());
+            if (letterSpacing != null) {
+                if (CommonCssConstants.NORMAL.Equals(letterSpacing)) {
+                    // Explicitly set 0 for "normal" so that the layout level cascade (Span.resolve)
+                    // can propagate this value to leaf Text nodes and protect them from an outer span's
+                    // non-zero letter-spacing overwriting the inner span's reset.
+                    element.SetProperty(Property.CHARACTER_SPACING, 0F);
+                }
+                else {
+                    UnitValue letterSpacingValue = CssDimensionParsingUtils.ParseLengthValueToPt(letterSpacing, em, rem);
+                    //TODO DEVSIX-4723 Remove null check, should be already processed properly in case unset value
+                    if (letterSpacingValue != null && letterSpacingValue.IsPointValue()) {
+                        element.SetProperty(Property.CHARACTER_SPACING, letterSpacingValue.GetValue());
+                    }
                 }
             }
             // browsers ignore values in percents
             String wordSpacing = cssProps.Get(CssConstants.WORD_SPACING);
             if (wordSpacing != null) {
-                UnitValue wordSpacingValue = CssDimensionParsingUtils.ParseLengthValueToPt(wordSpacing, em, rem);
-                if (wordSpacingValue != null) {
-                    if (wordSpacingValue.IsPointValue()) {
+                if (CommonCssConstants.NORMAL.Equals(wordSpacing)) {
+                    // Explicitly set 0 for "normal" so that the layout level cascade (Span.resolve)
+                    // can propagate this value to leaf Text nodes and protect them from an outer span's
+                    // non-zero word-spacing overwriting the inner span's reset.
+                    element.SetProperty(Property.WORD_SPACING, 0F);
+                }
+                else {
+                    UnitValue wordSpacingValue = CssDimensionParsingUtils.ParseLengthValueToPt(wordSpacing, em, rem);
+                    if (wordSpacingValue != null && wordSpacingValue.IsPointValue()) {
                         element.SetProperty(Property.WORD_SPACING, wordSpacingValue.GetValue());
                     }
                 }
@@ -264,8 +279,8 @@ namespace iText.Html2pdf.Css.Apply.Util {
 
         private static void CheckIfVerticalWritingModeSupported(ProcessorContext context, IPropertyContainer element
             ) {
-            if (!(element is Paragraph || element is Text) && !loggedVerticalIssues.Get(context).Contains(element.GetType
-                ())) {
+            if (!(element is Paragraph || element is Text || element is Span) && !loggedVerticalIssues.Get(context).Contains
+                (element.GetType())) {
                 loggedVerticalIssues.Get(context).Add(element.GetType());
                 logger.LogWarning(MessageFormatUtil.Format(Html2PdfLogMessageConstant.VERTICAL_WRITING_MODE_NOT_SUPPORTED_FOR_ELEMENT
                     , element.GetType().Name));

@@ -24,7 +24,7 @@ using System;
 using iText.Html2pdf.Css.W3c;
 
 namespace iText.Html2pdf.Css.W3c.Css21.Linebox {
-    //TODO: update cmp file after DEVSIX-2485 will be fixed
+    // TODO: DEVSIX-10417 - Nested spans improvements
     public class EmptyInline002Test : W3CCssTest {
         protected internal override String GetHtmlFileName() {
             return "empty-inline-002.xht";

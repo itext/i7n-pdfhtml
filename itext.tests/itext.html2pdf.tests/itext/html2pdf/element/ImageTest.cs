@@ -112,7 +112,7 @@ namespace iText.Html2pdf.Element {
 
         [NUnit.Framework.Test]
         public virtual void ImageInSpanTest() {
-            // TODO: DEVSIX-2485
+            // TODO: DEVSIX-10417 - Nested spans improvements
             ConvertToPdfAndCompare("imageInSpan", SOURCE_FOLDER, DESTINATION_FOLDER);
         }
 

@@ -32,6 +32,7 @@ namespace iText.Html2pdf.Attach.Wrapelement {
     /// <c>span</c>
     /// element.
     /// </summary>
+    [System.ObsoleteAttribute(@"Not used")]
     public class SpanWrapper : IWrapElement {
         /// <summary>The children of the span element.</summary>
         private IList<Object> children = new List<Object>();

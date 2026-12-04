@@ -21,7 +21,7 @@ You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 namespace iText.Html2pdf.Attach.Wrapelement {
-    /// <summary>Interface for all the element wrapper classes (such as SpanWrapper, TableWrapper,...).</summary>
+    /// <summary>Interface for all the element wrapper classes (such as TableWrapper,...).</summary>
     public interface IWrapElement {
     }
 }

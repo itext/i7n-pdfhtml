@@ -62,7 +62,6 @@ namespace iText.Html2pdf.Css {
 
         [NUnit.Framework.Test]
         public virtual void TextDecoration05Test() {
-            // TODO DEVSIX-2532
             ConvertToPdfAndCompare("textDecorationTest05", SOURCE_FOLDER, DESTINATION_FOLDER);
         }
 

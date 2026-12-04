@@ -78,7 +78,7 @@ namespace iText.Html2pdf.Css {
 
         [NUnit.Framework.Test]
         public virtual void OverflowWrapAndFloatTest() {
-            // TODO DEVSIX-2482
+            // TODO DEVSIX-10417 - Nested spans improvements
             HtmlConverter.ConvertToPdf(new FileInfo(sourceFolder + "overflowWrapAndFloat.html"), new FileInfo(destinationFolder
                  + "overflowWrapAndFloat.pdf"));
             NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(destinationFolder + "overflowWrapAndFloat.pdf"

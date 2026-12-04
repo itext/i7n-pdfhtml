@@ -99,11 +99,18 @@ namespace iText.Html2pdf.Css.Apply.Util {
             //      text-decoration-style: solid solid
             bool onlyKeepParentProperties = ShouldOnlyKeepParentProperties(node);
             IList<IList<String>> data = new List<IList<String>>();
+            IElementNode parent = (IElementNode)node.ParentNode();
             foreach (TextDecorationApplierUtil.SupportedTextDecoration supportedTextDecoration in SUPPORTED_TEXT_DECORATION_PROPERTIES
                 ) {
                 IList<String> currentValues = ParseTokenIntoList(node, supportedTextDecoration.GetPropertyName());
-                IList<String> parentValues = ParseTokenIntoList((IElementNode)node.ParentNode(), supportedTextDecoration.GetPropertyName
-                    ());
+                IList<String> parentValues = ParseTokenIntoList(parent, supportedTextDecoration.GetPropertyName());
+                // The decoration color is locked to the color of the element that establishes it.
+                // Resolve 'currentcolor' in the parent's decoration-color
+                // to the parent's computed 'color' before propagating, so that descendants with a
+                // different 'color' don't reevaluate it with their own color.
+                if (CommonCssConstants.TEXT_DECORATION_COLOR.Equals(supportedTextDecoration.GetPropertyName())) {
+                    parentValues = ResolveCurrentColor(parentValues, parent);
+                }
                 IList<String> properties = new List<String>(parentValues);
                 data.Add(properties);
                 if (currentValues.IsEmpty() || onlyKeepParentProperties) {
@@ -187,6 +194,19 @@ namespace iText.Html2pdf.Css.Apply.Util {
         private static String GetValueAtIndexOrLast(IList<String[]> currentValuesParsed, int i, int indexProperty) {
             return currentValuesParsed[indexProperty].Length - 1 > i ? currentValuesParsed[indexProperty][i] : currentValuesParsed
                 [indexProperty][currentValuesParsed[indexProperty].Length - 1];
+        }
+
+        private static IList<String> ResolveCurrentColor(IList<String> values, IElementNode parentNode) {
+            IDictionary<String, String> parentStyles = parentNode.GetStyles();
+            String parentColor = parentStyles != null ? parentStyles.Get(CommonCssConstants.COLOR) : null;
+            if (parentColor == null) {
+                return values;
+            }
+            IList<String> resolved = new List<String>(values.Count);
+            foreach (String val in values) {
+                resolved.Add(CommonCssConstants.CURRENTCOLOR.Equals(val) ? parentColor : val);
+            }
+            return resolved;
         }
 
         private sealed class SupportedTextDecoration {

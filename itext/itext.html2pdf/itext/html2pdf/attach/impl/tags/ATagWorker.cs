@@ -56,40 +56,41 @@ namespace iText.Html2pdf.Attach.Impl.Tags {
         */
         public override void ProcessEnd(IElementNode element, ProcessorContext context) {
             base.ProcessEnd(element, context);
+            IList<IPropertyContainer> elements = GetAllElements();
             String url = element.GetAttribute(AttributeConstants.HREF);
             if (url != null) {
                 String anchorLink = element.GetAttribute(AttributeConstants.HREF);
                 String baseUri = context.GetBaseUri();
                 String modifiedUrl = ATagUtil.ResolveAnchorLink(anchorLink, baseUri);
-                for (int i = 0; i < GetAllElements().Count; i++) {
-                    if (GetAllElements()[i] is RunningElement) {
+                foreach (IPropertyContainer containerElement in elements) {
+                    if (containerElement is RunningElement) {
                         continue;
                     }
-                    if (GetAllElements()[i] is IBlockElement) {
+                    if (containerElement is IBlockElement) {
                         Div simulatedDiv = new Div();
-                        Transform cssTransform = GetAllElements()[i].GetProperty<Transform>(Property.TRANSFORM);
+                        Transform cssTransform = containerElement.GetProperty<Transform>(Property.TRANSFORM);
                         if (cssTransform != null) {
-                            GetAllElements()[i].DeleteOwnProperty(Property.TRANSFORM);
+                            containerElement.DeleteOwnProperty(Property.TRANSFORM);
                             simulatedDiv.SetProperty(Property.TRANSFORM, cssTransform);
                         }
-                        FloatPropertyValue? floatPropVal = GetAllElements()[i].GetProperty<FloatPropertyValue?>(Property.FLOAT);
+                        FloatPropertyValue? floatPropVal = containerElement.GetProperty<FloatPropertyValue?>(Property.FLOAT);
                         if (floatPropVal != null) {
-                            GetAllElements()[i].DeleteOwnProperty(Property.FLOAT);
+                            containerElement.DeleteOwnProperty(Property.FLOAT);
                             simulatedDiv.SetProperty(Property.FLOAT, floatPropVal);
                         }
-                        simulatedDiv.Add((IBlockElement)GetAllElements()[i]);
-                        String display = childrenDisplayMap.JRemove(GetAllElements()[i]);
+                        simulatedDiv.Add((IBlockElement)containerElement);
+                        String display = childrenDisplayMap.JRemove(containerElement);
                         if (display != null) {
                             childrenDisplayMap.Put(simulatedDiv, display);
                         }
-                        GetAllElements()[i] = simulatedDiv;
+                        GetSpan().ReplaceChild((IElement)containerElement, simulatedDiv);
                     }
-                    LinkHelper.ApplyLinkAnnotation(GetAllElements()[i], modifiedUrl, context, element);
+                    LinkHelper.ApplyLinkAnnotation(containerElement, modifiedUrl, context, element);
                 }
             }
-            if (!GetAllElements().IsEmpty()) {
+            if (!elements.IsEmpty()) {
                 String name = element.GetAttribute(AttributeConstants.NAME);
-                IPropertyContainer firstElement = GetAllElements()[0];
+                IPropertyContainer firstElement = elements[0];
                 ICollection<Object> existingDestinations = firstElement.GetProperty<ICollection<Object>>(Property.DESTINATION
                     );
                 if (existingDestinations == null) {

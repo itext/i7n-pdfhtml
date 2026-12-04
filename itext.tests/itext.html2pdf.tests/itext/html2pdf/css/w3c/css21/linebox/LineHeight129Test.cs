@@ -24,7 +24,6 @@ using System;
 using iText.Html2pdf.Css.W3c;
 
 namespace iText.Html2pdf.Css.W3c.Css21.Linebox {
-    // TODO DEVSIX-3757 Support vertical-align css property
     public class LineHeight129Test : W3CCssTest {
         protected internal override String GetHtmlFileName() {
             return "line-height-129.xht";

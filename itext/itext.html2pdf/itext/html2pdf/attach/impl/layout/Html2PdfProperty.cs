@@ -41,5 +41,8 @@ namespace iText.Html2pdf.Attach.Impl.Layout {
 
         /// <summary>The Constant CAPITALIZE_ELEMENT indicates if an inline element needs to be capitalized.</summary>
         public const int CAPITALIZE_ELEMENT = PROPERTY_START + 5;
+
+        /// <summary>The Constant INLINE_BLOCK indicates whether an element is an inline block.</summary>
+        public const int INLINE_BLOCK = PROPERTY_START + 6;
     }
 }

@@ -26,7 +26,6 @@ using iText.Commons.Internal.Runtime;
 using iText.Html2pdf.Attach;
 using iText.Html2pdf.Attach.Impl.Layout;
 using iText.Html2pdf.Attach.Util;
-using iText.Html2pdf.Attach.Wrapelement;
 using iText.Html2pdf.Css;
 using iText.Layout;
 using iText.Layout.Element;
@@ -40,10 +39,8 @@ namespace iText.Html2pdf.Attach.Impl.Tags {
     /// tag.
     /// </summary>
     public class SpanTagWorker : ITagWorker, IDisplayAware {
-//\cond DO_NOT_DOCUMENT
-        /// <summary>The span wrapper.</summary>
-        internal SpanWrapper spanWrapper;
-//\endcond
+        /// <summary>The layout level span element that holds the children in tree form.</summary>
+        private readonly Span span;
 
 //\cond DO_NOT_DOCUMENT
         // TODO DEVSIX-2445. Ideally, this should be refactored. For now, I don't see a beautiful way
@@ -52,12 +49,6 @@ namespace iText.Html2pdf.Attach.Impl.Tags {
         internal IDictionary<IPropertyContainer, String> childrenDisplayMap = new Dictionary<IPropertyContainer, String
             >();
 //\endcond
-
-        /// <summary>A list of elements belonging to the span.</summary>
-        private IList<IPropertyContainer> elements;
-
-        /// <summary>The own leaf elements.</summary>
-        private IList<IPropertyContainer> ownLeafElements = new List<IPropertyContainer>();
 
         /// <summary>The helper object for waiting inline elements.</summary>
         private WaitingInlineElementsHelper inlineHelper;
@@ -76,7 +67,7 @@ namespace iText.Html2pdf.Attach.Impl.Tags {
         /// <param name="element">the element</param>
         /// <param name="context">the processor context</param>
         public SpanTagWorker(IElementNode element, ProcessorContext context) {
-            spanWrapper = new SpanWrapper();
+            span = new Span();
             IDictionary<String, String> styles = element.GetStyles();
             inlineHelper = new WaitingInlineElementsHelper(styles == null ? null : styles.Get(CssConstants.WHITE_SPACE
                 ), styles == null ? null : styles.Get(CssConstants.TEXT_TRANSFORM));
@@ -88,12 +79,11 @@ namespace iText.Html2pdf.Attach.Impl.Tags {
         * @see com.itextpdf.html2pdf.attach.ITagWorker#processEnd(com.itextpdf.html2pdf.html.node.IElementNode, com.itextpdf.html2pdf.attach.ProcessorContext)
         */
         public virtual void ProcessEnd(IElementNode element, ProcessorContext context) {
-            if (inlineHelper.GetWaitingLeaves().IsEmpty() && spanWrapper.GetElements().IsEmpty()) {
+            if (inlineHelper.GetWaitingLeaves().IsEmpty() && span.GetChildren().IsEmpty()) {
                 inlineHelper.Add("");
             }
             FlushInlineHelper();
-            elements = spanWrapper.GetElements();
-            foreach (IPropertyContainer elem in elements) {
+            foreach (IPropertyContainer elem in span.GetElements()) {
                 if (elem is IAccessibleElement) {
                     AccessiblePropHelper.TrySetLangAttribute((IAccessibleElement)elem, element);
                 }
@@ -115,26 +105,26 @@ namespace iText.Html2pdf.Attach.Impl.Tags {
             IPropertyContainer element = childTagWorker.GetElementResult();
             if (element is ILeafElement) {
                 FlushInlineHelper();
-                spanWrapper.Add((ILeafElement)element);
-                ownLeafElements.Add(element);
+                span.Add((ILeafElement)element);
                 return true;
             }
             else {
                 if (childTagWorker is iText.Html2pdf.Attach.Impl.Tags.SpanTagWorker) {
                     FlushInlineHelper();
-                    spanWrapper.Add(((iText.Html2pdf.Attach.Impl.Tags.SpanTagWorker)childTagWorker).spanWrapper);
+                    span.Add(((iText.Html2pdf.Attach.Impl.Tags.SpanTagWorker)childTagWorker).span);
                     childrenDisplayMap.AddAll(((iText.Html2pdf.Attach.Impl.Tags.SpanTagWorker)childTagWorker).childrenDisplayMap
                         );
                     return true;
                 }
                 else {
-                    if (childTagWorker.GetElementResult() is IBlockElement) {
+                    if (element is IBlockElement) {
                         if (childTagWorker is IDisplayAware) {
                             String display = ((IDisplayAware)childTagWorker).GetDisplay();
-                            childrenDisplayMap.Put(childTagWorker.GetElementResult(), display);
+                            childrenDisplayMap.Put(element, display);
+                            element.SetProperty(Html2PdfProperty.INLINE_BLOCK, CssConstants.INLINE_BLOCK.Equals(display));
                         }
                         FlushInlineHelper();
-                        spanWrapper.Add((IBlockElement)childTagWorker.GetElementResult());
+                        span.Add((IBlockElement)element);
                         return true;
                     }
                 }
@@ -145,20 +135,37 @@ namespace iText.Html2pdf.Attach.Impl.Tags {
         /// <summary>Gets all the elements in the span.</summary>
         /// <returns>a list of elements</returns>
         public virtual IList<IPropertyContainer> GetAllElements() {
-            return elements;
+            return span.GetElements();
         }
 
         /// <summary>Gets the span's own leaf elements.</summary>
         /// <returns>the own leaf elements</returns>
+        [System.ObsoleteAttribute(@"use GetAllElements() instead.")]
         public virtual IList<IPropertyContainer> GetOwnLeafElements() {
+            IList<IPropertyContainer> ownLeafElements = new List<IPropertyContainer>();
+            foreach (IElement child in span.GetChildren()) {
+                if (child is ILeafElement) {
+                    ownLeafElements.Add(child);
+                }
+            }
             return ownLeafElements;
+        }
+
+        /// <summary>
+        /// Returns the
+        /// <see cref="iText.Html2pdf.Attach.Impl.Layout.Span"/>
+        /// layout element that this worker built.
+        /// </summary>
+        /// <returns>the span element</returns>
+        public virtual Span GetSpan() {
+            return span;
         }
 
         /* (non-Javadoc)
         * @see com.itextpdf.html2pdf.attach.ITagWorker#getElementResult()
         */
         public virtual IPropertyContainer GetElementResult() {
-            return null;
+            return GetSpan();
         }
 
         /* (non-Javadoc)
@@ -179,12 +186,20 @@ namespace iText.Html2pdf.Attach.Impl.Tags {
         }
 //\endcond
 
-        /// <summary>Flushes the waiting leaf elements.</summary>
+        /// <summary>Flushes the waiting leaf elements into the span tree.</summary>
         private void FlushInlineHelper() {
             ICollection<IElement> waitingLeaves = inlineHelper.GetWaitingLeaves();
             SetCapitalizeProperty(waitingLeaves);
-            spanWrapper.AddAll(waitingLeaves);
-            ownLeafElements.AddAll(waitingLeaves);
+            foreach (IElement leaf in waitingLeaves) {
+                if (leaf is ILeafElement) {
+                    span.Add((ILeafElement)leaf);
+                }
+                else {
+                    if (leaf is IBlockElement) {
+                        span.Add((IBlockElement)leaf);
+                    }
+                }
+            }
             inlineHelper.ClearWaitingLeaves();
         }
 

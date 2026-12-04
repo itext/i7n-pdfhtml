@@ -58,13 +58,12 @@ namespace iText.Html2pdf.Element {
 
         [NUnit.Framework.Test]
         public virtual void SupWithTopVerticalAlignForImageTest() {
-            // TODO: update cmp file after DEVSIX-6193 will be fixed
+            // TODO: update cmp file after DEVSIX-3757 will be fixed
             RunTest("supWithTopVerticalAlignForImage");
         }
 
         [NUnit.Framework.Test]
         public virtual void SupWithTopVerticalAlignForLinkTest() {
-            // TODO: update cmp file after DEVSIX-6193 will be fixed
             RunTest("supWithTopVerticalAlignForLink");
         }
 

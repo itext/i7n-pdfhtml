@@ -24,6 +24,7 @@ using System;
 using System.IO;
 using iText.Commons.Utils;
 using iText.Html2pdf;
+using iText.IO.Util;
 using iText.Kernel.Pdf;
 using iText.Kernel.Utils;
 using iText.Test;
@@ -48,6 +49,7 @@ namespace iText.Html2pdf.Element {
             String cmpFile = sourceFolder + MessageFormatUtil.Format("cmp_spanTest{0}.pdf", testIndex);
             String diff = MessageFormatUtil.Format("diff{0}_", testIndex);
             HtmlConverter.ConvertToPdf(new FileInfo(htmlFile), new FileInfo(pdfFile));
+            System.Console.Out.WriteLine("html: " + UrlUtil.GetNormalizedFileUriString(htmlFile) + "\n");
             NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(pdfFile, cmpFile, destinationFolder, diff
                 ));
         }
@@ -67,6 +69,7 @@ namespace iText.Html2pdf.Element {
             else {
                 HtmlConverter.ConvertToPdf(new FileInfo(htmlFile), new FileInfo(pdfFile));
             }
+            System.Console.Out.WriteLine("html: " + UrlUtil.GetNormalizedFileUriString(htmlFile) + "\n");
             NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(pdfFile, cmpFile, destinationFolder, diff
                 ));
         }
@@ -107,7 +110,7 @@ namespace iText.Html2pdf.Element {
 
         [NUnit.Framework.Test]
         public virtual void SpanTest07() {
-            //TODO DEVSIX-2485: Margins-applying currently doesn't work in html way for spans inside other spans.
+            // TODO: DEVSIX-10417 - Nested spans improvements
             TestWithSuffix("07");
         }
 
@@ -185,38 +188,76 @@ namespace iText.Html2pdf.Element {
 
         [NUnit.Framework.Test]
         public virtual void SpanBorderDottedInsideSolidSpanTest() {
-            //TODO DEVSIX-2485: Border-applying currently doesn't work in html way for spans inside other spans.
             Test("spanBorderDottedInsideSolidSpan");
         }
 
         [NUnit.Framework.Test]
         public virtual void SpanBorderNoneInsideDoubleSpanTest() {
-            //TODO DEVSIX-2485: Border-applying currently doesn't work in html way for spans inside other spans.
             Test("spanBorderNoneInsideDoubleSpan");
         }
 
         [NUnit.Framework.Test]
         public virtual void SpanBorderMixedInsideSolidSpanTest() {
-            //TODO DEVSIX-2485: Border-applying currently doesn't work in html way for spans inside other spans.
             Test("spanBorderMixedInsideSolidSpan");
         }
 
         [NUnit.Framework.Test]
         public virtual void SpanMarginRightInsideSpanTest() {
-            //TODO DEVSIX-2485: Margins-applying currently doesn't work in html way for spans inside other spans.
+            // TODO: DEVSIX-10417 - Nested spans improvements
             Test("spanMarginRightInsideSpan");
         }
 
         [NUnit.Framework.Test]
         public virtual void SpanMarginLeftInsideSpanTest() {
-            //TODO DEVSIX-2485: Margins-applying currently doesn't work in html way for spans inside other spans.
             Test("spanMarginLeftInsideSpanTest");
         }
 
         [NUnit.Framework.Test]
         public virtual void SpanMarginLeftInsideRightSpanTest() {
-            //TODO DEVSIX-2485: Margins-applying currently doesn't work in html way for spans inside other spans.
+            // TODO: DEVSIX-10417 - Nested spans improvements
             Test("spanMarginLeftInsideRightSpan");
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void FontColorTest() {
+            Test("fontColor");
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void FloatRightTest() {
+            Test("floatRight");
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void SpanBorderWithInlineBlockChildTest() {
+            Test("spanBorderWithInlineBlockChild");
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void SpanInlineBlockOutlineTest() {
+            Test("spanInlineBlockOutline");
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void SpanInlineBlockOpacityTest() {
+            Test("spanInlineBlockOpacity");
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void SpanInlineBlockPaddingTopTest() {
+            Test("spanInlineBlockPaddingTop");
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void AbsBlockInsideInlineContextTest() {
+            // TODO: DEVSIX-9924 - pdfHTML: 'position: absolute' for 'display: block' elements
+            //  inside the inline-context mustn't break the text flow
+            Test("absBlockInsideInlineContext");
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void SpanVerticalAlignInsideDivTest() {
+            Test("spanVerticalAlignInsideDiv");
         }
     }
 }

@@ -74,5 +74,16 @@ namespace iText.Html2pdf.Attach.Impl.Tags {
             NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(DESTINATION_FOLDER + "aTagHrefLocalFileLink.pdf"
                 , SOURCE_FOLDER + "cmp_aTagHrefLocalFileLink.pdf", DESTINATION_FOLDER, "diff12_"));
         }
+
+        [NUnit.Framework.Test]
+        public virtual void ATagNestedSpanTest() {
+            ConverterProperties properties = new ConverterProperties();
+            PdfWriter writer = new PdfWriter(DESTINATION_FOLDER + "aTagNestedSpan.pdf");
+            PdfDocument pdf = new PdfDocument(writer);
+            HtmlConverter.ConvertToPdf(new FileStream(SOURCE_FOLDER + "aTagNestedSpan.html", FileMode.Open, FileAccess.Read
+                ), pdf, properties);
+            NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(DESTINATION_FOLDER + "aTagNestedSpan.pdf"
+                , SOURCE_FOLDER + "cmp_aTagNestedSpan.pdf", DESTINATION_FOLDER));
+        }
     }
 }
