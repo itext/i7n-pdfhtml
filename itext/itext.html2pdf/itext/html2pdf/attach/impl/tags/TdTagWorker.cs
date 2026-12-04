@@ -65,9 +65,9 @@ namespace iText.Html2pdf.Attach.Impl.Tags {
         public TdTagWorker(IElementNode element, ProcessorContext context) {
             int? colspan = CssDimensionParsingUtils.ParseInteger(element.GetAttribute(AttributeConstants.COLSPAN));
             int? rowspan = CssDimensionParsingUtils.ParseInteger(element.GetAttribute(AttributeConstants.ROWSPAN));
-            colspan = colspan != null ? colspan : 1;
-            rowspan = rowspan != null ? rowspan : 1;
-            cell = new Cell((int)rowspan, (int)colspan);
+            colspan = colspan != null ? (int)colspan : 1;
+            rowspan = rowspan != null ? (int)rowspan : 1;
+            cell = new Cell((int)(int)rowspan, (int)(int)colspan);
             cell.SetPadding(0);
             IDictionary<String, String> styles = element.GetStyles();
             if (styles.ContainsKey(CssConstants.COLUMN_COUNT) || styles.ContainsKey(CssConstants.COLUMN_WIDTH)) {

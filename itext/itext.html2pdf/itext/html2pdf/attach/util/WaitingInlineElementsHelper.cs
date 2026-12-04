@@ -226,8 +226,8 @@ namespace iText.Html2pdf.Attach.Util {
             for (int i = 0; i < leaves.Count; i++) {
                 IElement element = leaves[i];
                 bool hasCapitalizeProperty = element.HasOwnProperty(Html2PdfProperty.CAPITALIZE_ELEMENT);
-                bool needCapitalize = hasCapitalizeProperty && ((bool)element.GetOwnProperty<bool?>(Html2PdfProperty.CAPITALIZE_ELEMENT
-                    ));
+                bool needCapitalize = hasCapitalizeProperty && ((bool)(bool)element.GetOwnProperty<bool?>(Html2PdfProperty
+                    .CAPITALIZE_ELEMENT));
                 if (hasCapitalizeProperty && !needCapitalize) {
                     previousProcessed = false;
                     continue;

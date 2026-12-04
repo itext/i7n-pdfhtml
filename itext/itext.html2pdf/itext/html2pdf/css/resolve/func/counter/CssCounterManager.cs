@@ -143,8 +143,8 @@ namespace iText.Html2pdf.Css.Resolve.Func.Counter {
                 targetCounterMap.Put(id, new Dictionary<String, int?>());
                 targetCounterMap.Get(id).Put(counterName, null);
             }
-            return counterValue == null ? null : HtmlUtils.ConvertNumberAccordingToGlyphStyle(listSymbolType, (int)counterValue
-                );
+            return counterValue == null ? null : HtmlUtils.ConvertNumberAccordingToGlyphStyle(listSymbolType, (int)(int
+                )counterValue);
         }
 
         /// <summary>Gets target-counter value for specified ID and counterName.</summary>
@@ -244,7 +244,7 @@ namespace iText.Html2pdf.Css.Resolve.Func.Counter {
                     result = counters.Get(counterName).JGetLast();
                 }
             }
-            return HtmlUtils.ConvertNumberAccordingToGlyphStyle(listSymbolType, (int)result);
+            return HtmlUtils.ConvertNumberAccordingToGlyphStyle(listSymbolType, (int)(int)result);
         }
 
         /// <summary>Resolves counters.</summary>
@@ -260,12 +260,12 @@ namespace iText.Html2pdf.Css.Resolve.Func.Counter {
             IList<String> resolvedCounters = new List<String>();
             if (counters.ContainsKey(counterName)) {
                 foreach (int? value in counters.Get(counterName)) {
-                    resolvedCounters.Add(HtmlUtils.ConvertNumberAccordingToGlyphStyle(listSymbolType, (int)value));
+                    resolvedCounters.Add(HtmlUtils.ConvertNumberAccordingToGlyphStyle(listSymbolType, (int)(int)value));
                 }
             }
             int? currentValue = counterValues.Get(counterName);
             if (currentValue != null) {
-                resolvedCounters.Add(HtmlUtils.ConvertNumberAccordingToGlyphStyle(listSymbolType, (int)currentValue));
+                resolvedCounters.Add(HtmlUtils.ConvertNumberAccordingToGlyphStyle(listSymbolType, (int)(int)currentValue));
             }
             if (resolvedCounters.IsEmpty()) {
                 return HtmlUtils.ConvertNumberAccordingToGlyphStyle(listSymbolType, 0);
@@ -305,17 +305,17 @@ namespace iText.Html2pdf.Css.Resolve.Func.Counter {
                     // If 'counter-increment' or 'content' on an element or pseudo-element refers to a counter that is not in the scope of any 'counter-reset',
                     // implementations should behave as though a 'counter-reset' had reset the counter to 0 on that element or pseudo-element.
                     currentValue = DEFAULT_COUNTER_VALUE;
-                    ResetCounter(counterName, (int)currentValue);
-                    counterValues.Put(counterName, currentValue + incrementValue);
+                    ResetCounter(counterName, (int)(int)currentValue);
+                    counterValues.Put(counterName, (int)currentValue + incrementValue);
                 }
                 else {
                     currentValue = counterStack.JGetLast();
                     counterStack.RemoveLast();
-                    counterStack.AddLast((int)(currentValue + incrementValue));
+                    counterStack.AddLast((int)((int)currentValue + incrementValue));
                 }
             }
             else {
-                counterValues.Put(counterName, currentValue + incrementValue);
+                counterValues.Put(counterName, (int)currentValue + incrementValue);
             }
         }
 
@@ -332,7 +332,7 @@ namespace iText.Html2pdf.Css.Resolve.Func.Counter {
             if (!counters.ContainsKey(counterName)) {
                 counters.Put(counterName, new LinkedList<int>());
             }
-            counters.Get(counterName).AddLast((int)value);
+            counters.Get(counterName).AddLast((int)(int)value);
         }
 
         private static String BuildCountersStringFromList(IList<String> resolvedCounters, String counterSeparatorStr

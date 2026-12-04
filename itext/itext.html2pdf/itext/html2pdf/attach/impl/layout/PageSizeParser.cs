@@ -147,7 +147,7 @@ namespace iText.Html2pdf.Attach.Impl.Layout {
             else {
                 height = width;
             }
-            return new PageSize((float)width, (float)height);
+            return new PageSize((float)(float)width, (float)(float)height);
         }
 
         /// <summary>Try to parse a page length value.</summary>

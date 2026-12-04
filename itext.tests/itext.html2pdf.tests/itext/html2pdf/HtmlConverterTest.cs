@@ -75,7 +75,7 @@ namespace iText.Html2pdf {
 
         [NUnit.Framework.Test]
         public virtual void CannotConvertHtmlToDocumentInReadingModeTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(Html2PdfException), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<Html2PdfException>(() => {
                 PdfDocument pdfDocument = CreateTempDoc();
                 ConverterProperties properties = new ConverterProperties();
                 Document document = HtmlConverter.ConvertToDocument("", pdfDocument, properties);

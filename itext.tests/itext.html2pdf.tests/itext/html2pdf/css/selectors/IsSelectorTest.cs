@@ -100,7 +100,7 @@ namespace iText.Html2pdf.Css.Selectors {
         [NUnit.Framework.Ignore("DEVSIX-10291")]
         public virtual void DeeplyNestedIsSelectorCausesStackOverflowError() {
             using (Stream html = FileUtil.GetInputStreamForFile(SOURCE_FOLDER + "deeplyNestedIsSelector.html")) {
-                NUnit.Framework.Assert.Catch(typeof(OutOfMemoryException), () => HtmlConverter.ConvertToPdf(html, new MemoryStream
+                NUnit.Framework.Assert.Catch<OutOfMemoryException>(() => HtmlConverter.ConvertToPdf(html, new MemoryStream
                     ()));
             }
         }

@@ -276,8 +276,8 @@ namespace iText.Html2pdf.Css.Flex {
             IElement flexItem = ((Div)flexContainer).GetChildren()[0];
             float? flexGrow = flexItem.GetProperty<float?>(Property.FLEX_GROW);
             float? flexShrink = flexItem.GetProperty<float?>(Property.FLEX_SHRINK);
-            NUnit.Framework.Assert.AreEqual(2f, (float)flexGrow, EPS);
-            NUnit.Framework.Assert.AreEqual(3f, (float)flexShrink, EPS);
+            NUnit.Framework.Assert.AreEqual(2f, (float)(float)flexGrow, EPS);
+            NUnit.Framework.Assert.AreEqual(3f, (float)(float)flexShrink, EPS);
             NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(200.338f), flexItem.GetProperty<UnitValue>(Property
                 .FLEX_BASIS));
         }

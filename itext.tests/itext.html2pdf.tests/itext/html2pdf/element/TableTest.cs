@@ -546,7 +546,7 @@ namespace iText.Html2pdf.Element {
             foreach (IElement element in elements) {
                 document.Add((IBlockElement)element);
             }
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => document.Close());
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => document.Close());
             NUnit.Framework.Assert.AreEqual("Tag structure flushing failed: it might be corrupted.", exception.Message
                 );
         }

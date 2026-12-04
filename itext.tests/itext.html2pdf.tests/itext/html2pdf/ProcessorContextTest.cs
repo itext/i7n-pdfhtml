@@ -51,7 +51,7 @@ namespace iText.Html2pdf {
 
         [NUnit.Framework.Test]
         public virtual void DoNotResetFontProviderTest() {
-            NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            NUnit.Framework.Assert.Catch<PdfException>(() => {
                 FileStream fileInputStream = new FileStream(sourceFolder + "justHelloWorld.html", FileMode.Open, FileAccess.Read
                     );
                 IXmlParser parser = new JsoupHtmlParser();
@@ -88,7 +88,7 @@ namespace iText.Html2pdf {
             String exceptionMessage = "Test me";
             properties.RegisterDependency(typeof(AlternateDescriptionResolver), () => new _AlternateDescriptionResolver_92
                 (exceptionMessage));
-            Exception e = NUnit.Framework.Assert.Catch((typeof(Exception)), () => {
+            Exception e = NUnit.Framework.Assert.Catch<Exception>(() => {
                 HtmlConverter.ConvertToPdf(html, new PdfWriter(new MemoryStream()), properties);
             }
             );

@@ -156,7 +156,7 @@ namespace iText.Html2pdf.Css {
             catch (OverflowException) {
                 return;
             }
-            NUnit.Framework.Assert.Fail("In w3c test suite this font is labeled as invalid, " + "so the invalid negative value is expected while creating a glyph."
+            iText.Test.JUnitAssertions.Fail<Object>("In w3c test suite this font is labeled as invalid, " + "so the invalid negative value is expected while creating a glyph."
                 );
         }
 
@@ -198,7 +198,7 @@ namespace iText.Html2pdf.Css {
             catch (OverflowException) {
                 return;
             }
-            NUnit.Framework.Assert.Fail("In w3c test suite this font is labeled as invalid, " + "so the invalid negative value is expected while creating a glyph."
+            iText.Test.JUnitAssertions.Fail<Object>("In w3c test suite this font is labeled as invalid, " + "so the invalid negative value is expected while creating a glyph."
                 );
         }
 

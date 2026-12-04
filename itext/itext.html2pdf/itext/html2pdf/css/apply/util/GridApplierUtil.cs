@@ -262,7 +262,7 @@ namespace iText.Html2pdf.Css.Apply.Util {
                 return;
             }
             Tuple2<int, String> parsedValue = ParseStringValue((String)propValue);
-            int distance = parsedValue.GetFirst();
+            int distance = (int)parsedValue.GetFirst();
             String strValue = parsedValue.GetSecond();
             IList<int> lineNumbers = lineNumbersPerName.Get(strValue);
             if (lineNumbers == null || distance <= 0 || strValue == null) {
@@ -276,8 +276,8 @@ namespace iText.Html2pdf.Css.Apply.Util {
             int correction = -direction;
             foreach (int? lineNumber in lineNumbers) {
                 ++start;
-                if (startPosition <= lineNumber) {
-                    if (startPosition == lineNumber) {
+                if (startPosition <= (int)lineNumber) {
+                    if (startPosition == (int)lineNumber) {
                         correction = 0;
                     }
                     break;
@@ -313,7 +313,7 @@ namespace iText.Html2pdf.Css.Apply.Util {
             }
             child.DeleteOwnProperty(property);
             Tuple2<int, String> parsedValue = ParseStringValue((String)propValue);
-            int idx = parsedValue.GetFirst();
+            int idx = (int)parsedValue.GetFirst();
             String strValue = parsedValue.GetSecond();
             if (idx == 0 || strValue == null) {
                 return;
@@ -387,7 +387,7 @@ namespace iText.Html2pdf.Css.Apply.Util {
             }
             float? fr = CssDimensionParsingUtils.ParseFlex(str);
             if (fr != null) {
-                return new FlexValue((float)fr);
+                return new FlexValue((float)(float)fr);
             }
             if (DetermineFunction(str, CommonCssConstants.FIT_CONTENT)) {
                 return ParseFitContent(str, emValue, remValue);
@@ -636,10 +636,10 @@ namespace iText.Html2pdf.Css.Apply.Util {
             public IDictionary<String, IList<int>> GetNamedRowNumbers() {
                 IDictionary<String, IList<int>> namedNumbers = new Dictionary<String, IList<int>>(areas.Count * 2);
                 foreach (KeyValuePair<String, GridApplierUtil.Placement> area in areas) {
-                    namedNumbers.Put(area.Key + AREA_START_SUFFIX, new List<int>(JavaUtil.ArraysAsList(area.Value.GetRowStart(
-                        ))));
-                    namedNumbers.Put(area.Key + AREA_END_SUFFIX, new List<int>(JavaUtil.ArraysAsList(area.Value.GetRowEnd() + 
-                        1)));
+                    namedNumbers.Put(area.Key + AREA_START_SUFFIX, new List<int>(JavaUtil.ArraysAsList<int>(area.Value.GetRowStart
+                        ())));
+                    namedNumbers.Put(area.Key + AREA_END_SUFFIX, new List<int>(JavaUtil.ArraysAsList<int>(area.Value.GetRowEnd
+                        () + 1)));
                 }
                 return namedNumbers;
             }
@@ -647,10 +647,10 @@ namespace iText.Html2pdf.Css.Apply.Util {
             public IDictionary<String, IList<int>> GetNamedColumnNumbers() {
                 IDictionary<String, IList<int>> namedNumbers = new Dictionary<String, IList<int>>();
                 foreach (KeyValuePair<String, GridApplierUtil.Placement> area in areas) {
-                    namedNumbers.Put(area.Key + AREA_START_SUFFIX, new List<int>(JavaUtil.ArraysAsList(area.Value.GetColumnStart
+                    namedNumbers.Put(area.Key + AREA_START_SUFFIX, new List<int>(JavaUtil.ArraysAsList<int>(area.Value.GetColumnStart
                         ())));
-                    namedNumbers.Put(area.Key + AREA_END_SUFFIX, new List<int>(JavaUtil.ArraysAsList(area.Value.GetColumnEnd()
-                         + 1)));
+                    namedNumbers.Put(area.Key + AREA_END_SUFFIX, new List<int>(JavaUtil.ArraysAsList<int>(area.Value.GetColumnEnd
+                        () + 1)));
                 }
                 return namedNumbers;
             }

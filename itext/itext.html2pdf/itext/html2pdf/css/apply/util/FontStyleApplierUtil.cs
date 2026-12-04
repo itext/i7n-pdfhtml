@@ -316,8 +316,8 @@ namespace iText.Html2pdf.Css.Apply.Util {
             String[] textDecorationArray = iText.Commons.Utils.StringUtil.Split(textDecorationLineProp, "\\s+");
             IList<Underline> underlineList = new List<Underline>();
             for (int currentIndex = 0; currentIndex < textDecorationArray.Length; currentIndex++) {
-                float opacity = opacityList.Count - 1 > currentIndex ? opacityList[currentIndex] : opacityList[opacityList
-                    .Count - 1];
+                float opacity = (float)(opacityList.Count - 1 > currentIndex ? opacityList[currentIndex] : opacityList[opacityList
+                    .Count - 1]);
                 Color color = colorList.Count - 1 > currentIndex ? colorList[currentIndex] : colorList[colorList.Count - 1
                     ];
                 String line = textDecorationArray[currentIndex];
@@ -359,7 +359,7 @@ namespace iText.Html2pdf.Css.Apply.Util {
                 if (CssTypesValidationUtils.IsNumber(lineHeight)) {
                     float? number = CssDimensionParsingUtils.ParseFloat(lineHeight);
                     if (number != null) {
-                        elementToSet.SetProperty(Property.LINE_HEIGHT, LineHeight.CreateMultipliedValue((float)number));
+                        elementToSet.SetProperty(Property.LINE_HEIGHT, LineHeight.CreateMultipliedValue((float)(float)number));
                     }
                     else {
                         elementToSet.SetProperty(Property.LINE_HEIGHT, LineHeight.CreateNormalValue());
@@ -396,7 +396,7 @@ namespace iText.Html2pdf.Css.Apply.Util {
                 if (CssTypesValidationUtils.IsNumber(lineHeight)) {
                     float? mult = CssDimensionParsingUtils.ParseFloat(lineHeight);
                     if (mult != null) {
-                        element.SetProperty(Property.LEADING, new Leading(Leading.MULTIPLIED, (float)mult));
+                        element.SetProperty(Property.LEADING, new Leading(Leading.MULTIPLIED, (float)(float)mult));
                     }
                 }
                 else {

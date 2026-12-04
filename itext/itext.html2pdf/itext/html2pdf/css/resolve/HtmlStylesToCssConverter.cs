@@ -162,7 +162,7 @@ namespace iText.Html2pdf.Css.Resolve {
             public virtual IList<CssDeclaration> Convert(IElementNode element, String value) {
                 float? width = CssDimensionParsingUtils.ParseFloat(value);
                 if (width != null) {
-                    if (TagConstants.TABLE.Equals(element.Name()) && width != 0) {
+                    if (TagConstants.TABLE.Equals(element.Name()) && (float)width != 0) {
                         IList<CssDeclaration> declarations = new BorderShorthandResolver().ResolveShorthand("1px solid");
                         IDictionary<String, String> styles = new Dictionary<String, String>(declarations.Count);
                         foreach (CssDeclaration declaration in declarations) {
@@ -170,7 +170,7 @@ namespace iText.Html2pdf.Css.Resolve {
                         }
                         ApplyBordersToTableCells(element, styles);
                     }
-                    if (width >= 0) {
+                    if ((float)width >= 0) {
                         return JavaUtil.ArraysAsList(new CssDeclaration(CssConstants.BORDER, value + "px solid"));
                     }
                 }

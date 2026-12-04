@@ -215,11 +215,11 @@ namespace iText.Html2pdf.Css {
             ResolveStylesForTree(document, cssResolver, context);
             IElementNode element = FindElement(document, elementPath);
             if (element == null) {
-                NUnit.Framework.Assert.Fail(MessageFormatUtil.Format("Element at path \"{0}\" was not found.", elementPath
-                    ));
+                iText.Test.JUnitAssertions.Fail<Object>(MessageFormatUtil.Format("Element at path \"{0}\" was not found.", 
+                    elementPath));
             }
             IDictionary<String, String> elementStyles = element.GetStyles();
-            ICollection<String> expectedStylesSet = new HashSet<String>(JavaUtil.ArraysAsList(expectedStyles));
+            ICollection<String> expectedStylesSet = new HashSet<String>(JavaUtil.ArraysAsList<String>(expectedStyles));
             ICollection<String> actualStylesSet = StylesMapToHashSet(elementStyles);
             NUnit.Framework.Assert.IsTrue(SetsAreEqual(expectedStylesSet, actualStylesSet), GetDifferencesMessage(expectedStylesSet
                 , actualStylesSet));

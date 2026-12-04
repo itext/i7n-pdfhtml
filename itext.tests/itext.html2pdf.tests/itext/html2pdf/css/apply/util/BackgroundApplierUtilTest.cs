@@ -135,7 +135,7 @@ namespace iText.Html2pdf.Css.Apply.Util {
             }
 
             public override void SetProperty(int property, Object propertyValue) {
-                NUnit.Framework.Assert.Fail();
+                iText.Test.JUnitAssertions.Fail<Object>();
             }
         }
 

@@ -529,24 +529,24 @@ namespace iText.Html2pdf.Css.Apply.Util {
                     }
                     else {
                         if (GetBackgroundSize().IsCover()) {
-                            if (aspectRatio < areaWidth / areaHeight) {
+                            if ((float)aspectRatio < areaWidth / areaHeight) {
                                 finalWidth = areaWidth;
-                                finalHeight = finalWidth / aspectRatio;
+                                finalHeight = (float)finalWidth / (float)aspectRatio;
                             }
                             else {
                                 finalHeight = areaHeight;
-                                finalWidth = finalHeight * aspectRatio;
+                                finalWidth = (float)finalHeight * (float)aspectRatio;
                             }
                         }
                         else {
                             // isContain
-                            if (aspectRatio > areaWidth / areaHeight) {
+                            if ((float)aspectRatio > areaWidth / areaHeight) {
                                 finalWidth = areaWidth;
-                                finalHeight = finalWidth / aspectRatio;
+                                finalHeight = (float)finalWidth / (float)aspectRatio;
                             }
                             else {
                                 finalHeight = areaHeight;
-                                finalWidth = finalHeight * aspectRatio;
+                                finalWidth = (float)finalHeight * (float)aspectRatio;
                             }
                         }
                     }
@@ -583,31 +583,31 @@ namespace iText.Html2pdf.Css.Apply.Util {
                         if (aspectRatio != null && (width == null || height == null)) {
                             // svg aspectRatio affects only if there is at least one background size dimension which isn't defined
                             if (finalWidth == null && finalHeight == null) {
-                                if (aspectRatio < areaWidth / areaHeight) {
+                                if ((float)aspectRatio < areaWidth / areaHeight) {
                                     finalHeight = areaHeight;
-                                    finalWidth = finalHeight * aspectRatio;
+                                    finalWidth = (float)finalHeight * (float)aspectRatio;
                                 }
                                 else {
                                     finalWidth = areaWidth;
-                                    finalHeight = finalWidth / aspectRatio;
+                                    finalHeight = (float)finalWidth / (float)aspectRatio;
                                 }
                             }
                             else {
                                 if (finalWidth != null && finalHeight != null) {
-                                    if (aspectRatio < finalWidth / finalHeight) {
-                                        finalHeight = finalWidth / aspectRatio;
+                                    if ((float)aspectRatio < (float)finalWidth / (float)finalHeight) {
+                                        finalHeight = (float)finalWidth / (float)aspectRatio;
                                     }
                                     else {
-                                        finalWidth = finalHeight / aspectRatio;
+                                        finalWidth = (float)finalHeight / (float)aspectRatio;
                                     }
                                 }
                                 else {
                                     if (finalWidth == null) {
-                                        finalWidth = finalHeight * aspectRatio;
+                                        finalWidth = (float)finalHeight * (float)aspectRatio;
                                     }
                                     else {
                                         // finalHeight == null
-                                        finalHeight = finalWidth / aspectRatio;
+                                        finalHeight = (float)finalWidth / (float)aspectRatio;
                                     }
                                 }
                             }
@@ -625,9 +625,9 @@ namespace iText.Html2pdf.Css.Apply.Util {
                     svgRootRenderer.SetAttribute(SvgConstants.Attributes.WIDTH, null);
                     svgRootRenderer.SetAttribute(SvgConstants.Attributes.HEIGHT, null);
                 }
-                svgImageXObject.UpdateBBox((float)finalWidth, (float)finalHeight);
+                svgImageXObject.UpdateBBox((float)(float)finalWidth, (float)(float)finalHeight);
                 svgImageXObject.Generate(null);
-                return new float[] { (float)finalWidth, (float)finalHeight };
+                return new float[] { (float)(float)finalWidth, (float)(float)finalHeight };
             }
 
             public override float GetImageWidth() {

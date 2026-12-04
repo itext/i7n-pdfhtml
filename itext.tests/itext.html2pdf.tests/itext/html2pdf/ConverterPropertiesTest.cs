@@ -65,7 +65,7 @@ namespace iText.Html2pdf {
         [NUnit.Framework.Test]
         public virtual void ConverterPropsSetDependencyWithNullInstance() {
             ConverterProperties converterProperties = new ConverterProperties();
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => {
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => {
                 converterProperties.RegisterDependency(typeof(AlternateDescriptionResolver), null);
             }
             );
@@ -75,7 +75,7 @@ namespace iText.Html2pdf {
         public virtual void ConverterPropsSetDependencyWithNullType() {
             ConverterProperties converterProperties = new ConverterProperties();
             Func<Object> dummySupplier = () => new Object();
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => {
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => {
                 converterProperties.RegisterDependency(null, dummySupplier);
             }
             );

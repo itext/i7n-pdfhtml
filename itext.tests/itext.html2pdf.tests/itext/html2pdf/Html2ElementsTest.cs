@@ -202,7 +202,7 @@ namespace iText.Html2pdf {
                             document.Add((AreaBreak)elem);
                         }
                         else {
-                            NUnit.Framework.Assert.Fail("The #convertToElements method gave element which is unsupported as root element, it's unexpected."
+                            iText.Test.JUnitAssertions.Fail<Object>("The #convertToElements method gave element which is unsupported as root element, it's unexpected."
                                 );
                         }
                     }
@@ -281,7 +281,7 @@ namespace iText.Html2pdf {
             Document document_1 = new Document(pdfDocument_1);
             AddElementsToDocument(document_1, iElementList);
             // TODO DEVSIX-5753 error should not be thrown here
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => document_1.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => document_1.Close());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.PDF_INDIRECT_OBJECT_BELONGS_TO_OTHER_PDF_DOCUMENT
                 , e.Message);
         }
@@ -404,7 +404,7 @@ namespace iText.Html2pdf {
                             document.Add((AreaBreak)elem);
                         }
                         else {
-                            NUnit.Framework.Assert.Fail("The #convertToElements method gave element which is unsupported as root element, it's unexpected."
+                            iText.Test.JUnitAssertions.Fail<Object>("The #convertToElements method gave element which is unsupported as root element, it's unexpected."
                                 );
                         }
                     }

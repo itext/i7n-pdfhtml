@@ -260,7 +260,7 @@ namespace iText.Html2pdf.Attach.Impl {
              tagWorker, IElementNode element, ProcessorContext context) {
             String markName = markExtractor.GetMark(element);
             if (null != tagWorker && HasMarkPriorityMapping(markName) && context.GetPdfDocument() != null) {
-                int level = (int)GetMarkPriorityMapping(markName);
+                int level = (int)(int)GetMarkPriorityMapping(markName);
                 if (null == currentOutline) {
                     currentOutline = context.GetPdfDocument().GetOutlines(false);
                 }

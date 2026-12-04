@@ -252,7 +252,7 @@ namespace iText.Html2pdf {
             converterProperties.SetPdfUAConformance(PdfUAConformance.PDF_UA_1);
             converterProperties.SetPdfAConformance(PdfAConformance.PDF_A_4);
             PdfWriter dummy = new PdfWriter(new ByteArrayOutputStream());
-            Exception e = NUnit.Framework.Assert.Catch(typeof(Html2PdfException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<Html2PdfException>(() => {
                 HtmlConverter.ConvertToPdf("<h1>Let's gooooo</h1>", dummy, converterProperties);
             }
             );
@@ -266,7 +266,7 @@ namespace iText.Html2pdf {
             converterProperties.SetPdfUAConformance(PdfUAConformance.PDF_UA_1);
             converterProperties.SetWtPdfConformance(WellTaggedPdfConformance.FOR_REUSE);
             PdfWriter dummy = new PdfWriter(new ByteArrayOutputStream());
-            Exception e = NUnit.Framework.Assert.Catch(typeof(Html2PdfException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<Html2PdfException>(() => {
                 HtmlConverter.ConvertToPdf("<h1>Let's gooooo</h1>", dummy, converterProperties);
             }
             );
@@ -344,7 +344,7 @@ namespace iText.Html2pdf {
                     return;
                 }
                 ConverterProperties finalConverterProperties = converterProperties;
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+                Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => {
                     HtmlConverter.ConvertToPdf(fileInputStream, pdfWriter, finalConverterProperties);
                 }
                 );

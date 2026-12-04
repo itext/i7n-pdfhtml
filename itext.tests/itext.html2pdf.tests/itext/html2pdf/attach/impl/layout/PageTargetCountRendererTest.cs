@@ -20,6 +20,7 @@ GNU Affero General Public License for more details.
 You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
+using System;
 using System.Collections.Generic;
 using iText.IO.Font.Otf;
 using iText.Kernel.Font;
@@ -72,7 +73,8 @@ namespace iText.Html2pdf.Attach.Impl.Layout {
                     NUnit.Framework.Assert.IsNotNull(copy);
                 }
                 catch (System.IO.IOException) {
-                    NUnit.Framework.Assert.Fail("We do not expect PdfFontFactory#createFont() to throw an exception here.");
+                    iText.Test.JUnitAssertions.Fail<Object>("We do not expect PdfFontFactory#createFont() to throw an exception here."
+                        );
                 }
                 return new PageTargetCountRendererTest.CustomPageTargetCountRenderer((PageTargetCountElement)this.modelElement
                     );

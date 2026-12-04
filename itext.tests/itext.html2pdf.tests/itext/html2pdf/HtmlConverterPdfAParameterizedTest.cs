@@ -42,14 +42,14 @@ namespace iText.Html2pdf {
 
         // TODO DEVSIX-2449 z-index is not supported (zindex.html)
         public static IEnumerable<Object[]> RotationRelatedProperties() {
-            return JavaUtil.ArraysAsList(new Object[][] { new Object[] { "images.html", "pdfA4BasicImageTest", PdfAConformance
-                .PDF_A_4 }, new Object[] { "imageJpeg2000.html", "pdfA4Jpeg2000Test", PdfAConformance.PDF_A_4 }, new Object
-                [] { "basicForms.html", "pdfA4FormsTest", PdfAConformance.PDF_A_4 }, new Object[] { "basicTable.html", 
-                "pdfA4TableTest", PdfAConformance.PDF_A_4 }, new Object[] { "basicOutlines.html", "pdfA4OutlinesTest", 
-                PdfAConformance.PDF_A_4 }, new Object[] { "opacity.html", "pdfA4OpacityTest", PdfAConformance.PDF_A_4 }
-                , new Object[] { "svg.html", "pdfA4SvgTest", PdfAConformance.PDF_A_4 }, new Object[] { "float.html", "pdfA4FloatTest"
-                , PdfAConformance.PDF_A_4 }, new Object[] { "flex.html", "pdfA4FlexTest", PdfAConformance.PDF_A_4 }, new 
-                Object[] { "list.html", "pdfA4ListTest", PdfAConformance.PDF_A_4 }, new Object[] { "borderTransparency.html"
+            return JavaUtil.ArraysAsList<Object[]>(new Object[][] { new Object[] { "images.html", "pdfA4BasicImageTest"
+                , PdfAConformance.PDF_A_4 }, new Object[] { "imageJpeg2000.html", "pdfA4Jpeg2000Test", PdfAConformance
+                .PDF_A_4 }, new Object[] { "basicForms.html", "pdfA4FormsTest", PdfAConformance.PDF_A_4 }, new Object[
+                ] { "basicTable.html", "pdfA4TableTest", PdfAConformance.PDF_A_4 }, new Object[] { "basicOutlines.html"
+                , "pdfA4OutlinesTest", PdfAConformance.PDF_A_4 }, new Object[] { "opacity.html", "pdfA4OpacityTest", PdfAConformance
+                .PDF_A_4 }, new Object[] { "svg.html", "pdfA4SvgTest", PdfAConformance.PDF_A_4 }, new Object[] { "float.html"
+                , "pdfA4FloatTest", PdfAConformance.PDF_A_4 }, new Object[] { "flex.html", "pdfA4FlexTest", PdfAConformance
+                .PDF_A_4 }, new Object[] { "list.html", "pdfA4ListTest", PdfAConformance.PDF_A_4 }, new Object[] { "borderTransparency.html"
                 , "pdfA4BorderTransparencyTest", PdfAConformance.PDF_A_4 }, new Object[] { "positionAbsolute.html", "pdfA4PositionAbsoluteTest"
                 , PdfAConformance.PDF_A_4 }, new Object[] { "positionAbsoluteOpacity.html", "pdfA4PositionAbsoluteOpacityTest"
                 , PdfAConformance.PDF_A_4 }, new Object[] { "zIndex.html", "pdfA4ZIndexTest", PdfAConformance.PDF_A_4 }

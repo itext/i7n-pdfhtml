@@ -107,7 +107,7 @@ namespace iText.Html2pdf.Css.Grid {
                 trackSize.Append(')');
             }
             String html = "<html><body><div style=\"display:grid;grid-template-columns:" + trackSize + "\"><div>item</div></div></body></html>";
-            NUnit.Framework.Assert.Catch(typeof(OutOfMemoryException), () => HtmlConverter.ConvertToPdf(html, new MemoryStream
+            NUnit.Framework.Assert.Catch<OutOfMemoryException>(() => HtmlConverter.ConvertToPdf(html, new MemoryStream
                 ()));
         }
 

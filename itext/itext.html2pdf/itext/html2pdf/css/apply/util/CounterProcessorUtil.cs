@@ -75,7 +75,7 @@ namespace iText.Html2pdf.Css.Apply.Util {
                     int? possibleCounterValue;
                     if (i + 1 < @params.Length && (possibleCounterValue = CssDimensionParsingUtils.ParseInteger(@params[i + 1]
                         )) != null) {
-                        counterManager.ResetCounter(counterName, (int)possibleCounterValue);
+                        counterManager.ResetCounter(counterName, (int)(int)possibleCounterValue);
                         i++;
                     }
                     else {
@@ -94,7 +94,7 @@ namespace iText.Html2pdf.Css.Apply.Util {
                     int? possibleIncrementValue;
                     if (i + 1 < @params.Length && (possibleIncrementValue = CssDimensionParsingUtils.ParseInteger(@params[i + 
                         1])) != null) {
-                        counterManager.IncrementCounter(counterName, (int)possibleIncrementValue);
+                        counterManager.IncrementCounter(counterName, (int)(int)possibleIncrementValue);
                         i++;
                     }
                     else {

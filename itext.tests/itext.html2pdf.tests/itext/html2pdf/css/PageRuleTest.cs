@@ -661,13 +661,13 @@ namespace iText.Html2pdf.Css {
 
         [NUnit.Framework.Test]
         public virtual void WrongPageRuleCssStructureTest() {
-            NUnit.Framework.Assert.Catch(typeof(Exception), () => RunTest("wrongPageRuleCssStructureTest"));
+            NUnit.Framework.Assert.Catch<Exception>(() => RunTest("wrongPageRuleCssStructureTest"));
         }
 
         [NUnit.Framework.Test]
         public virtual void PageCountTestTableAlignLeft() {
             //TODO: DEVSIX-1570, SUP-2322. Remove junitExpectedException after the fix.
-            NUnit.Framework.Assert.Catch(typeof(AssertionException), () => {
+            NUnit.Framework.Assert.Catch<AssertionException>(() => {
                 String expectedText = "Page 1 of 3";
                 String nameAlignLeft = "htmlWithTableAlignLeft.html";
                 String pdfOutputName = DESTINATION_FOLDER + nameAlignLeft + ".pdf";
@@ -686,7 +686,7 @@ namespace iText.Html2pdf.Css {
         [NUnit.Framework.Test]
         public virtual void PageCountTestTableFloatLeft() {
             //TODO: DEVSIX-1570, SUP-2322. Remove junitExpectedException after the fix.
-            NUnit.Framework.Assert.Catch(typeof(AssertionException), () => {
+            NUnit.Framework.Assert.Catch<AssertionException>(() => {
                 String expectedText = "Page 3 of 3";
                 String nameFloatLeft = "htmlWithTableFloatLeft.html";
                 String pdfOutputName = DESTINATION_FOLDER + nameFloatLeft + ".pdf";

@@ -695,14 +695,14 @@ namespace iText.Html2pdf.Css {
                     pxWidth = CssDimensionParsingUtils.ParseAbsoluteLength(pageSize.GetWidth().ToString(System.Globalization.CultureInfo.InvariantCulture
                         ));
                 }
-                String outName = "responsiveIText" + (pxWidth != null ? "_" + (int)(float)pxWidth : "") + ".pdf";
+                String outName = "responsiveIText" + (pxWidth != null ? "_" + (int)(float)(float)pxWidth : "") + ".pdf";
                 PdfWriter writer = new PdfWriter(DESTINATION_FOLDER + outName);
                 PdfDocument pdfDoc = new PdfDocument(writer);
                 ConverterProperties converterProperties = new ConverterProperties();
                 if (pageSize != null) {
                     pdfDoc.SetDefaultPageSize(pageSize);
                     MediaDeviceDescription mediaDescription = new MediaDeviceDescription(MediaType.SCREEN);
-                    mediaDescription.SetWidth((float)pxWidth);
+                    mediaDescription.SetWidth((float)(float)pxWidth);
                     converterProperties.SetMediaDeviceDescription(mediaDescription);
                 }
                 using (FileStream fileInputStream = new FileStream(htmlSource, FileMode.Open, FileAccess.Read)) {
@@ -716,7 +716,7 @@ namespace iText.Html2pdf.Css {
                     pxWidth = CssDimensionParsingUtils.ParseAbsoluteLength(pageSize.GetWidth().ToString(System.Globalization.CultureInfo.InvariantCulture
                         ));
                 }
-                String outName = "responsiveIText" + (pxWidth != null ? "_" + (int)(float)pxWidth : "") + ".pdf";
+                String outName = "responsiveIText" + (pxWidth != null ? "_" + (int)(float)(float)pxWidth : "") + ".pdf";
                 String cmpName = "cmp_" + outName;
                 NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(DESTINATION_FOLDER + outName, SOURCE_FOLDER
                      + cmpName, DESTINATION_FOLDER, "diffResponsive_"));

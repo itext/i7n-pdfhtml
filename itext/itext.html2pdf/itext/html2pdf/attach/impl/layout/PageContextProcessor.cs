@@ -237,12 +237,12 @@ namespace iText.Html2pdf.Attach.Impl.Layout {
             }
             if (bleed != null) {
                 Rectangle box = page.GetMediaBox();
-                box.IncreaseHeight((float)bleed * 2);
-                box.SetWidth(box.GetWidth() + (float)bleed * 2);
+                box.IncreaseHeight((float)(float)bleed * 2);
+                box.SetWidth(box.GetWidth() + (float)(float)bleed * 2);
                 page.SetMediaBox(box).SetBleedBox(box);
                 Rectangle trimBox = page.GetTrimBox();
-                trimBox.MoveUp((float)bleed);
-                trimBox.MoveRight((float)bleed);
+                trimBox.MoveUp((float)(float)bleed);
+                trimBox.MoveRight((float)(float)bleed);
                 page.SetTrimBox(trimBox);
             }
         }

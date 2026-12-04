@@ -145,7 +145,7 @@ namespace iText.Html2pdf.Attach.Util {
         private static bool IsElementFloating(IElement leafElement) {
             FloatPropertyValue? floatPropertyValue = leafElement.GetProperty<FloatPropertyValue?>(Property.FLOAT);
             int? position = leafElement.GetProperty<int?>(Property.POSITION);
-            return (position == null || position != LayoutPosition.ABSOLUTE) && floatPropertyValue != null && !floatPropertyValue
+            return (position == null || (int)position != LayoutPosition.ABSOLUTE) && floatPropertyValue != null && !floatPropertyValue
                 .Equals(FloatPropertyValue.NONE);
         }
 

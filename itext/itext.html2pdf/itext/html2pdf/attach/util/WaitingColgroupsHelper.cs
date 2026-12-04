@@ -118,8 +118,8 @@ namespace iText.Html2pdf.Attach.Util {
                         if (TagConstants.TH.Equals(element.Name()) || TagConstants.TD.Equals(element.Name())) {
                             int? colspan = CssDimensionParsingUtils.ParseInteger(element.GetAttribute(AttributeConstants.COLSPAN));
                             int? rowspan = CssDimensionParsingUtils.ParseInteger(element.GetAttribute(AttributeConstants.ROWSPAN));
-                            colspan = colspan != null ? colspan : 1;
-                            rowspan = rowspan != null ? rowspan : 1;
+                            colspan = colspan != null ? (int)colspan : 1;
+                            rowspan = rowspan != null ? (int)rowspan : 1;
                             col = rowColHelper.MoveToNextEmptyCol();
                             if (GetColWrapper(col) != null) {
                                 ColWrapper colWrapper = GetColWrapper(col);
@@ -135,7 +135,7 @@ namespace iText.Html2pdf.Attach.Util {
                                     element.GetAttributes().SetAttribute(AttributeConstants.LANG, colWrapper.GetLang());
                                 }
                             }
-                            rowColHelper.UpdateCurrentPosition((int)colspan, (int)rowspan);
+                            rowColHelper.UpdateCurrentPosition((int)(int)colspan, (int)(int)rowspan);
                         }
                         else {
                             ApplyColStyles(child, rowColHelper);

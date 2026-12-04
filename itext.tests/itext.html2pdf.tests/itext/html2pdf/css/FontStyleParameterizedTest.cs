@@ -43,9 +43,9 @@ namespace iText.Html2pdf.Css {
         }
 
         public static IEnumerable<Object[]> RotationRelatedProperties() {
-            return JavaUtil.ArraysAsList(new Object[][] { new Object[] { "fontWithSerifTest" }, new Object[] { "fontWithSansSerifTest"
-                 }, new Object[] { "monospaceFontTest" }, new Object[] { "cursiveFontTest" }, new Object[] { "fantasyFontTest"
-                 } });
+            return JavaUtil.ArraysAsList<Object[]>(new Object[][] { new Object[] { "fontWithSerifTest" }, new Object[]
+                 { "fontWithSansSerifTest" }, new Object[] { "monospaceFontTest" }, new Object[] { "cursiveFontTest" }
+                , new Object[] { "fantasyFontTest" } });
         }
 
         [NUnit.Framework.TestCaseSource("RotationRelatedProperties")]

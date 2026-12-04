@@ -209,8 +209,8 @@ namespace iText.Html2pdf.Element {
         public virtual void CheckOrderedListNestedLists() {
             //TODO: update after fix of DEVSIX-2538
             String expectedMessage = MessageFormatUtil.Format("The parameter must be a positive integer");
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => ConvertToPdfAndCompare
-                ("checkOrderedListNestedLists", SOURCE_FOLDER, DESTINATION_FOLDER));
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => ConvertToPdfAndCompare("checkOrderedListNestedLists"
+                , SOURCE_FOLDER, DESTINATION_FOLDER));
             NUnit.Framework.Assert.AreEqual(expectedMessage, exception.Message);
         }
 

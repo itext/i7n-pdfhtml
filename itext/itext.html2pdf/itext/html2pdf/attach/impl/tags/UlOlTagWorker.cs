@@ -67,7 +67,7 @@ namespace iText.Html2pdf.Attach.Impl.Tags {
             if (element.GetAttribute(AttributeConstants.START) != null) {
                 int? startValue = CssDimensionParsingUtils.ParseInteger(element.GetAttribute(AttributeConstants.START));
                 if (startValue != null) {
-                    list.SetItemStartIndex((int)startValue);
+                    list.SetItemStartIndex((int)(int)startValue);
                 }
             }
             inlineHelper = new WaitingInlineElementsHelper(element.GetStyles().Get(CssConstants.WHITE_SPACE), element.

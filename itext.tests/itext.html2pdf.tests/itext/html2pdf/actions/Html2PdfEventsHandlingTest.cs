@@ -320,7 +320,7 @@ namespace iText.Html2pdf.Actions {
         }
 
         private static String CreateExpectedProducerLine(ConfirmedEventWrapper[] expectedEvents) {
-            IList<ConfirmedEventWrapper> listEvents = JavaUtil.ArraysAsList(expectedEvents);
+            IList<ConfirmedEventWrapper> listEvents = JavaUtil.ArraysAsList<ConfirmedEventWrapper>(expectedEvents);
             return ProducerBuilder.ModifyProducer(listEvents, null);
         }
 
@@ -352,7 +352,7 @@ namespace iText.Html2pdf.Actions {
                             document.Add((AreaBreak)elem);
                         }
                         else {
-                            NUnit.Framework.Assert.Fail("The #convertToElements method gave element which is unsupported as root element, it's unexpected."
+                            iText.Test.JUnitAssertions.Fail<Object>("The #convertToElements method gave element which is unsupported as root element, it's unexpected."
                                 );
                         }
                     }

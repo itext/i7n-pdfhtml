@@ -115,7 +115,7 @@ namespace iText.Html2pdf.Css.Apply.Util {
             }
             float? marginVal = ParseMarginValue(marginValue, em, rem, baseValue);
             if (marginVal != null) {
-                element.SetProperty(marginProperty, UnitValue.CreatePointValue((float)marginVal));
+                element.SetProperty(marginProperty, UnitValue.CreatePointValue((float)(float)marginVal));
             }
             return true;
         }

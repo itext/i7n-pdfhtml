@@ -83,7 +83,7 @@ namespace iText.Html2pdf.Css.Apply.Util {
 
         private static IList<String> ParseTokenIntoList(IElementNode node, String propertyName) {
             String currentValue = node.GetStyles().Get(propertyName);
-            return currentValue == null ? new List<String>() : JavaUtil.ArraysAsList(iText.Commons.Utils.StringUtil.Split
+            return currentValue == null ? new List<String>() : JavaUtil.ArraysAsList<String>(iText.Commons.Utils.StringUtil.Split
                 (currentValue, "\\s+"));
         }
 
@@ -130,7 +130,7 @@ namespace iText.Html2pdf.Css.Apply.Util {
             for (int i = 0; i < AMOUNT; i++) {
                 StringBuilder result = new StringBuilder();
                 foreach (int? integer in indexListToKeep) {
-                    int index = (int)integer;
+                    int index = (int)(int)integer;
                     result.Append(data[i][index]).Append(' ');
                 }
                 node.GetStyles().Put(SUPPORTED_TEXT_DECORATION_PROPERTIES[i].GetPropertyName(), result.ToString().Trim());

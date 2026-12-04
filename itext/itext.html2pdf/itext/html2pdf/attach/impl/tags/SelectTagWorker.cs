@@ -116,8 +116,8 @@ namespace iText.Html2pdf.Attach.Impl.Tags {
         }
 
         private int GetSelectSize(int? size, bool multiple) {
-            if (size != null && size > 0) {
-                return (int)size;
+            if (size != null && (int)size > 0) {
+                return (int)(int)size;
             }
             return multiple ? 4 : 1;
         }

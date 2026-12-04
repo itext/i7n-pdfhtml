@@ -207,7 +207,7 @@ namespace iText.Html2pdf.Css {
                 (PdfUAConformance.PDF_UA_1, "invalid label", "en-US"));
             using (Stream input = iText.Commons.Utils.FileUtil.GetInputStreamForFile(System.IO.Path.Combine(SOURCE_FOLDER
                  + "invalidIdLabel.html"))) {
-                Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => {
+                Exception exception = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => {
                     HtmlConverter.ConvertToPdf(input, pdf, properties);
                 }
                 );
@@ -224,7 +224,7 @@ namespace iText.Html2pdf.Css {
                 (PdfUAConformance.PDF_UA_1, "invalid label", "en-US"));
             using (Stream input = iText.Commons.Utils.FileUtil.GetInputStreamForFile(System.IO.Path.Combine(SOURCE_FOLDER
                  + "invalidIdLabelledBy.html"))) {
-                Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => {
+                Exception exception = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => {
                     HtmlConverter.ConvertToPdf(input, pdf, properties);
                 }
                 );
@@ -241,7 +241,7 @@ namespace iText.Html2pdf.Css {
                 (PdfUAConformance.PDF_UA_1, "invalid label", "en-US"));
             using (Stream input = iText.Commons.Utils.FileUtil.GetInputStreamForFile(System.IO.Path.Combine(SOURCE_FOLDER
                  + "invalidIdDescribedBy.html"))) {
-                Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => {
+                Exception exception = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => {
                     HtmlConverter.ConvertToPdf(input, pdf, properties);
                 }
                 );
@@ -258,7 +258,7 @@ namespace iText.Html2pdf.Css {
                 (PdfUAConformance.PDF_UA_1, "invalid label", "en-US"));
             using (Stream input = iText.Commons.Utils.FileUtil.GetInputStreamForFile(System.IO.Path.Combine(SOURCE_FOLDER
                  + "emptyImplicitLabel.html"))) {
-                Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => {
+                Exception exception = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => {
                     HtmlConverter.ConvertToPdf(input, pdf, properties);
                 }
                 );
@@ -275,7 +275,7 @@ namespace iText.Html2pdf.Css {
                 (PdfUAConformance.PDF_UA_1, "invalid label", "en-US"));
             using (Stream input = iText.Commons.Utils.FileUtil.GetInputStreamForFile(System.IO.Path.Combine(SOURCE_FOLDER
                  + "emptyExplicitLabel.html"))) {
-                Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => {
+                Exception exception = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => {
                     HtmlConverter.ConvertToPdf(input, pdf, properties);
                 }
                 );
@@ -306,7 +306,7 @@ namespace iText.Html2pdf.Css {
                                 document.Add((AreaBreak)elem);
                             }
                             else {
-                                NUnit.Framework.Assert.Fail("The #convertToElements method gave element which is unsupported as root element, it's unexpected."
+                                iText.Test.JUnitAssertions.Fail<Object>("The #convertToElements method gave element which is unsupported as root element, it's unexpected."
                                     );
                             }
                         }

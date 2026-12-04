@@ -46,7 +46,7 @@ namespace iText.Html2pdf.Css.Apply.Util {
             IElement element = new Div();
             FlexApplierUtil.ApplyFlexItemProperties(cssProps, context, element);
             float? flexGrow = element.GetProperty<float?>(Property.FLEX_GROW);
-            NUnit.Framework.Assert.AreEqual(20.568f, (float)flexGrow, EPS);
+            NUnit.Framework.Assert.AreEqual(20.568f, (float)(float)flexGrow, EPS);
         }
 
         [NUnit.Framework.Test]
@@ -57,7 +57,7 @@ namespace iText.Html2pdf.Css.Apply.Util {
             IElement element = new Div();
             FlexApplierUtil.ApplyFlexItemProperties(cssProps, context, element);
             float? flexShrink = element.GetProperty<float?>(Property.FLEX_SHRINK);
-            NUnit.Framework.Assert.AreEqual(182.1932f, (float)flexShrink, EPS);
+            NUnit.Framework.Assert.AreEqual(182.1932f, (float)(float)flexShrink, EPS);
         }
 
         [NUnit.Framework.Test]

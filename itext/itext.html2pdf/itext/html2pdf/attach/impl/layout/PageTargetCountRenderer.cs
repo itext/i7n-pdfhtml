@@ -77,7 +77,7 @@ namespace iText.Html2pdf.Attach.Impl.Layout {
                 SetText(UNDEFINED_VALUE);
             }
             else {
-                SetText(HtmlUtils.ConvertNumberAccordingToGlyphStyle(digitsGlyphStyle, (int)page));
+                SetText(HtmlUtils.ConvertNumberAccordingToGlyphStyle(digitsGlyphStyle, (int)(int)page));
             }
             LayoutResult result = base.Layout(layoutContext);
             SetText(previousText);

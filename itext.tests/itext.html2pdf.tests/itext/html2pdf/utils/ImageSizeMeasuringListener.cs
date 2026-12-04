@@ -85,8 +85,8 @@ namespace iText.Html2pdf.Utils {
         }
 
         private Rectangle GetAsRectangle(Point p1, Point p2, Point p3, Point p4) {
-            IList<double> xs = JavaUtil.ArraysAsList(p1.GetX(), p2.GetX(), p3.GetX(), p4.GetX());
-            IList<double> ys = JavaUtil.ArraysAsList(p1.GetY(), p2.GetY(), p3.GetY(), p4.GetY());
+            IList<double> xs = JavaUtil.ArraysAsList<double>(p1.GetX(), p2.GetX(), p3.GetX(), p4.GetX());
+            IList<double> ys = JavaUtil.ArraysAsList<double>(p1.GetY(), p2.GetY(), p3.GetY(), p4.GetY());
             double left = Enumerable.Min(xs);
             double bottom = Enumerable.Min(ys);
             double right = Enumerable.Max(xs);

@@ -43,7 +43,7 @@ namespace iText.Html2pdf.Attach.Impl.Tags {
         /// <param name="context">the context</param>
         public ColgroupTagWorker(IElementNode element, ProcessorContext context) {
             int? span = CssDimensionParsingUtils.ParseInteger(element.GetAttribute(AttributeConstants.SPAN));
-            colgroup = new ColgroupWrapper(span != null ? (int)span : 1);
+            colgroup = new ColgroupWrapper(span != null ? (int)(int)span : 1);
             colgroup.SetLang(element.GetAttribute(AttributeConstants.LANG));
         }
 

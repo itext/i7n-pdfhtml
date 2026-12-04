@@ -160,7 +160,7 @@ namespace iText.Html2pdf {
             fontProvider.AddFont(RESOURCES_SOURCE_FOLDER + "NotoSans-Regular.ttf");
             converterProperties.SetFontProvider(fontProvider);
             using (FileStream fOutput = new FileStream(destinationPdf, FileMode.Create)) {
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+                Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                     HtmlConverter.ConvertToPdf(html, fOutput, converterProperties);
                 }
                 );
@@ -202,7 +202,7 @@ namespace iText.Html2pdf {
             fontProvider.AddFont(RESOURCES_SOURCE_FOLDER + "NotoSans-Regular.ttf");
             converterProperties.SetFontProvider(fontProvider);
             using (FileStream fOutput = new FileStream(destinationPdf, FileMode.Create)) {
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+                Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                     HtmlConverter.ConvertToPdf(html, fOutput, converterProperties);
                 }
                 );

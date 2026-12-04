@@ -47,7 +47,7 @@ namespace iText.Html2pdf.Css {
             DocumentProperties documentProperties = new DocumentProperties();
             documentProperties.RegisterDependency(typeof(LayoutInfiniteLoopResolver), () => new LayoutInfiniteLoopResolver
                 (9));
-            NUnit.Framework.Assert.Catch(typeof(PdfException), () => HtmlConverter.ConvertToPdf(FileUtil.GetInputStreamForFile
+            NUnit.Framework.Assert.Catch<PdfException>(() => HtmlConverter.ConvertToPdf(FileUtil.GetInputStreamForFile
                 (SRC + testName + ".html"), new PdfDocument(new PdfWriter(DEST + testName + ".pdf"), documentProperties
                 )));
         }

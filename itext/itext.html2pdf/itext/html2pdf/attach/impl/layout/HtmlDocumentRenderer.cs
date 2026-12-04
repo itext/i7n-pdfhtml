@@ -149,7 +149,7 @@ namespace iText.Html2pdf.Attach.Impl.Layout {
             waitingElement = renderer;
             FloatPropertyValue? floatPropertyValue = renderer.GetProperty<FloatPropertyValue?>(Property.FLOAT);
             int? position = renderer.GetProperty<int?>(Property.POSITION);
-            if ((position != null && position == LayoutPosition.ABSOLUTE) || (floatPropertyValue != null && !floatPropertyValue
+            if ((position != null && (int)position == LayoutPosition.ABSOLUTE) || (floatPropertyValue != null && !floatPropertyValue
                 .Equals(FloatPropertyValue.NONE))) {
                 waitingElement = null;
                 base.AddChild(renderer);
@@ -431,7 +431,7 @@ namespace iText.Html2pdf.Attach.Impl.Layout {
         private bool IsElementOnNonStaticLayout(IRenderer resultRenderer) {
             bool nonStaticLayout = false;
             if (resultRenderer.HasProperty(Property.POSITION)) {
-                int positionProperty = (int)resultRenderer.GetProperty<int?>(Property.POSITION);
+                int positionProperty = (int)(int)resultRenderer.GetProperty<int?>(Property.POSITION);
                 nonStaticLayout = positionProperty == LayoutPosition.ABSOLUTE || positionProperty == LayoutPosition.FIXED;
             }
             if (!nonStaticLayout && resultRenderer.HasProperty(Property.FLOAT)) {

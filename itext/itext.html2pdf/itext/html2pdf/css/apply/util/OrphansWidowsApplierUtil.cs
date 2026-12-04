@@ -50,14 +50,14 @@ namespace iText.Html2pdf.Css.Apply.Util {
             if (cssProps != null) {
                 if (cssProps.ContainsKey(CssConstants.WIDOWS)) {
                     int? minWidows = CssDimensionParsingUtils.ParseInteger(cssProps.Get(CssConstants.WIDOWS));
-                    if (minWidows != null && minWidows > 0) {
+                    if (minWidows != null && (int)minWidows > 0) {
                         element.SetProperty(Property.WIDOWS_CONTROL, new ParagraphWidowsControl(minWidows.Value, MAX_LINES_TO_MOVE
                             , OVERFLOW_PARAGRAPH_ON_VIOLATION));
                     }
                 }
                 if (cssProps.ContainsKey(CssConstants.ORPHANS)) {
                     int? minOrphans = CssDimensionParsingUtils.ParseInteger(cssProps.Get(CssConstants.ORPHANS));
-                    if (minOrphans != null && minOrphans > 0) {
+                    if (minOrphans != null && (int)minOrphans > 0) {
                         element.SetProperty(Property.ORPHANS_CONTROL, new ParagraphOrphansControl(minOrphans.Value));
                     }
                 }

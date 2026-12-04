@@ -80,7 +80,7 @@ namespace iText.Html2pdf.Resolver.Form {
                 String numberString = name.Substring(separatorIndex + 1);
                 nameIndex = CssDimensionParsingUtils.ParseInteger(numberString);
                 //Treat number as index only in case it is positive
-                if (nameIndex != null && nameIndex > 0) {
+                if (nameIndex != null && (int)nameIndex > 0) {
                     name = name.JSubstring(0, separatorIndex);
                 }
             }

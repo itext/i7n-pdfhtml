@@ -69,8 +69,9 @@ namespace iText.Html2pdf.Css.Apply.Impl {
             float? right = ParseBoxValue(rightStr, em, rem, containingBlock.GetWidth());
             float? bottom = ParseBoxValue(bottomStr, em, rem, containingBlock.GetHeight());
             float? left = ParseBoxValue(leftStr, em, rem, containingBlock.GetWidth());
-            return new float[] { top != null ? (float)top : defaultValues[0], right != null ? (float)right : defaultValues
-                [1], bottom != null ? (float)bottom : defaultValues[2], left != null ? (float)left : defaultValues[3] };
+            return new float[] { top != null ? (float)(float)top : defaultValues[0], right != null ? (float)(float)right
+                 : defaultValues[1], bottom != null ? (float)(float)bottom : defaultValues[2], left != null ? (float)(
+                float)left : defaultValues[3] };
         }
 
         public virtual void Apply(ProcessorContext context, IStylesContainer stylesContainer, ITagWorker tagWorker

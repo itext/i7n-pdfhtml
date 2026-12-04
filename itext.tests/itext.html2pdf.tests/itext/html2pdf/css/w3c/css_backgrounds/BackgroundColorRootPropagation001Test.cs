@@ -32,7 +32,7 @@ namespace iText.Html2pdf.Css.W3c.Css_backgrounds {
 
         [NUnit.Framework.Test]
         public override void Test() {
-            NUnit.Framework.Assert.Catch(typeof(Exception), () => base.Test());
+            NUnit.Framework.Assert.Catch<Exception>(() => base.Test());
         }
     }
 }

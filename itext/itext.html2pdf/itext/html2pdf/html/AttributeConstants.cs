@@ -306,9 +306,9 @@ namespace iText.Html2pdf.Html {
 
         /// <summary>The Constant INPUT_TYPE_VALUES.</summary>
         public static readonly ICollection<String> INPUT_TYPE_VALUES = JavaCollectionsUtil.UnmodifiableSet(new HashSet
-            <String>(JavaUtil.ArraysAsList(new String[] { BUTTON, CHECKBOX, COLOR, DATE, DATETIME, DATETIME_LOCAL, 
-            EMAIL, FILE, HIDDEN, IMAGE, MONTH, NUMBER, PASSWORD, RADIO, RANGE, RESET, SEARCH, SUBMIT, TEL, TEXT, TIME
-            , URL, WEEK })));
+            <String>(JavaUtil.ArraysAsList<String>(new String[] { BUTTON, CHECKBOX, COLOR, DATE, DATETIME, DATETIME_LOCAL
+            , EMAIL, FILE, HIDDEN, IMAGE, MONTH, NUMBER, PASSWORD, RADIO, RANGE, RESET, SEARCH, SUBMIT, TEL, TEXT, 
+            TIME, URL, WEEK })));
 
         // iText custom attributes
         /// <summary>Class that holds object MIME types.</summary>
