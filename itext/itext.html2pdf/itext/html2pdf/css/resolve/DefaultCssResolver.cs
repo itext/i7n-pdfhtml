@@ -25,8 +25,11 @@ using System.Collections.Generic;
 using System.IO;
 using Microsoft.Extensions.Logging;
 using iText.Commons;
+using iText.Commons.Actions;
+using iText.Commons.Actions.Sequence;
 using iText.Commons.Internal.Runtime;
 using iText.Commons.Utils;
+using iText.Html2pdf.Actions.Events;
 using iText.Html2pdf.Attach;
 using iText.Html2pdf.Css;
 using iText.Html2pdf.Css.Apply.Util;
@@ -78,7 +81,7 @@ namespace iText.Html2pdf.Css.Resolve {
         public DefaultCssResolver(INode treeRoot, MediaDeviceDescription mediaDeviceDescription, ResourceResolver 
             resourceResolver) {
             this.deviceDescription = mediaDeviceDescription;
-            CollectCssDeclarations(treeRoot, resourceResolver, null);
+            CollectCssDeclarations(treeRoot, resourceResolver, null, null);
             CollectFonts();
         }
 
@@ -91,7 +94,7 @@ namespace iText.Html2pdf.Css.Resolve {
         /// <param name="context">the processor context</param>
         public DefaultCssResolver(INode treeRoot, ProcessorContext context) {
             this.deviceDescription = context.GetDeviceDescription();
-            CollectCssDeclarations(treeRoot, context.GetResourceResolver(), context.GetCssContext());
+            CollectCssDeclarations(treeRoot, context.GetResourceResolver(), context.GetCssContext(), context);
             CollectFonts();
         }
 
@@ -286,13 +289,16 @@ namespace iText.Html2pdf.Css.Resolve {
             }
         }
 
-        /// <summary>Collects CSS declarationss.</summary>
-        /// <param name="rootNode">the root node</param>
-        /// <param name="resourceResolver">the resource resolver</param>
-        /// <param name="cssContext">the CSS context</param>
         private void CollectCssDeclarations(INode rootNode, ResourceResolver resourceResolver, CssContext cssContext
-            ) {
+            , ProcessorContext context) {
             cssStyleSheet = new CssStyleSheet();
+            if (context != null && context.GetDIContainer().IsRegistered(typeof(PredefinedCssHandler))) {
+                PredefinedCssHandler predefinedCssHandler = context.GetDIContainer().GetInstance<PredefinedCssHandler>();
+                if (predefinedCssHandler != null) {
+                    String predefinedCss = predefinedCssHandler.GetPredefinedCss();
+                    cssStyleSheet.AppendCssStyleSheet(CssStyleSheetParser.Parse(predefinedCss, resourceResolver.GetBaseUri()));
+                }
+            }
             LinkedList<INode> q = new LinkedList<INode>();
             q.AddLast(rootNode);
             while (!q.IsEmpty()) {
@@ -305,10 +311,13 @@ namespace iText.Html2pdf.Css.Resolve {
                             CssStyleSheet styleSheet = CssStyleSheetParser.Parse(styleData, resourceResolver.GetBaseUri());
                             styleSheet = WrapStyleSheetInMediaQueryIfNecessary(element, styleSheet);
                             cssStyleSheet.AppendCssStyleSheet(styleSheet);
+                            if (context != null) {
+                                SequenceId sequenceId = context.GetSequenceIdHandler().GetSequenceId();
+                                EventManager.GetInstance().OnEvent(PdfHtmlFunctionalityEvent.CreateTagStyleFunctionalityEvent(sequenceId));
+                            }
                         }
                     }
                     else {
-                        // TODO DEVSIX-10371 throw functionality event here
                         if (CssUtils.IsStyleSheetLink(element)) {
                             String styleSheetUri = element.GetAttribute(AttributeConstants.HREF);
                             try {

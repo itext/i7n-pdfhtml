@@ -32,6 +32,8 @@ namespace iText.Html2pdf.Actions.Events {
 
         private const String DISPLAY_GRID_FUNCTIONALITY_NAME = "CSS 'grid' style";
 
+        private const String TAG_STYLE_FUNCTIONALITY_NAME = "HTML 'style' tag";
+
         private const String FUNCTIONALITIES_INFORMATION = "some HTML/CSS capabilities aren't available in markdown2pdf";
 
         private PdfHtmlFunctionalityEvent(SequenceId sequenceId, String functionalityName, String functionalityInfo
@@ -54,6 +56,15 @@ namespace iText.Html2pdf.Actions.Events {
         public static iText.Html2pdf.Actions.Events.PdfHtmlFunctionalityEvent CreateDisplayGridFunctionalityEvent(
             SequenceId sequenceId) {
             return new iText.Html2pdf.Actions.Events.PdfHtmlFunctionalityEvent(sequenceId, DISPLAY_GRID_FUNCTIONALITY_NAME
+                , FUNCTIONALITIES_INFORMATION);
+        }
+
+        /// <summary>Creates an HTML 'style' tag event which is associated with a general identifier.</summary>
+        /// <param name="sequenceId">is an identifier associated with the event</param>
+        /// <returns>the HTML 'style' tag event</returns>
+        public static iText.Html2pdf.Actions.Events.PdfHtmlFunctionalityEvent CreateTagStyleFunctionalityEvent(SequenceId
+             sequenceId) {
+            return new iText.Html2pdf.Actions.Events.PdfHtmlFunctionalityEvent(sequenceId, TAG_STYLE_FUNCTIONALITY_NAME
                 , FUNCTIONALITIES_INFORMATION);
         }
     }
