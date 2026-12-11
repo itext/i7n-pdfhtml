@@ -74,21 +74,6 @@ namespace iText.Html2pdf {
         }
 
         [NUnit.Framework.Test]
-        public virtual void AbsolutePositionedElementAfterSplitFloatTest() {
-            String sourceHtml = SOURCE_FOLDER + "absolutePositionedElementAfterSplitFloat.html";
-            String cmpPdf = SOURCE_FOLDER + "cmp_absolutePositionedElementAfterSplitFloat.pdf";
-            String destinationPdf = DESTINATION_FOLDER + "absolutePositionedElementAfterSplitFloat.pdf";
-            ConverterProperties converterProperties = new ConverterProperties();
-            using (FileStream fileInputStream = new FileStream(sourceHtml, FileMode.Open, FileAccess.Read)) {
-                using (PdfWriter writer = new PdfWriter(destinationPdf)) {
-                    HtmlConverter.ConvertToPdf(fileInputStream, writer, converterProperties);
-                }
-            }
-            NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(destinationPdf, cmpPdf, DESTINATION_FOLDER
-                , "diff_simple_"));
-        }
-
-        [NUnit.Framework.Test]
         public virtual void CannotConvertHtmlToDocumentInReadingModeTest() {
             Exception exception = NUnit.Framework.Assert.Catch<Html2PdfException>(() => {
                 PdfDocument pdfDocument = CreateTempDoc();

@@ -313,5 +313,17 @@ namespace iText.Html2pdf.Css {
         public virtual void AbsPosContainerSpansAcrossMultiplePagesTest() {
             ConvertToPdfAndCompare("absPosContainerSpansAcrossMultiplePages", SOURCE_FOLDER, DESTINATION_FOLDER);
         }
+
+        [NUnit.Framework.Test]
+        public virtual void AbsolutePositionedElementAfterSplitFloatTest() {
+            ConvertToPdfAndCompare("absolutePositionedElementAfterSplitFloat", SOURCE_FOLDER, DESTINATION_FOLDER);
+        }
+
+        [NUnit.Framework.Test]
+        [LogMessage(iText.IO.Logs.IoLogMessageConstant.CLIP_ELEMENT)]
+        public virtual void AbsolutePositionedChildAfterFloatSplitWithoutOverflowTest() {
+            ConvertToPdfAndCompare("absolutePositionedChildAfterFloatSplitWithoutOverflow", SOURCE_FOLDER, DESTINATION_FOLDER
+                );
+        }
     }
 }
